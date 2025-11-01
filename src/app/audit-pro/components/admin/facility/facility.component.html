@@ -1,0 +1,125 @@
+<div>
+  <button
+    class="btn-sm p-2 m-1"
+    data-bs-toggle="modal"
+    data-bs-target="#createTeamModal"
+    (click)="isEditMode = false; form.reset()"
+  >
+    Add Facility
+  </button>
+
+  <!-- Modal for creating/editing task type -->
+  <div
+    class="modal fade"
+    id="createTeamModal"
+    tabindex="-1"
+    aria-labelledby="createTeamModalLabel"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="createTeamModalLabel">
+            {{ isEditMode ? "Edit Facility " : "Add Facility " }}
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="form">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name:</label>
+              <input
+                id="name"
+                formControlName="name"
+                type="text"
+                class="form-control"
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            class="btn btn-success"
+            (click)="onSubmit()"
+            data-bs-dismiss="modal"
+            *ngIf="form.valid"
+          >
+            {{ isEditMode ? "Update" : "Submit" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table to display task types -->
+  <table class="table table-bordered mt-3 custom-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+
+        <th>Facility</th>
+        <th>Status</th>
+
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of datas">
+        <td>{{ data?.id }}</td>
+        <td>{{ data?.name }}</td>
+        <td>{{ data?.status }}</td>
+
+        <td>
+          <div class="d-flex justify-content-start">
+            <button
+              type="button"
+              class="btn-sm p-2 m-1"
+              (click)="this.localStorage.setItem('AUFacilityID', data?.id)"
+              [routerLink]="['/audit-pro/admin/facility-department']"
+            >
+              Departments
+            </button>
+
+            <button
+              type="button"
+              class="btn-sm p-2 m-1"
+              (click)="this.localStorage.setItem('AUFacilityID', data?.id)"
+              [routerLink]="['/audit-pro/admin/facility-shift']"
+            >
+              Shifts
+            </button>
+            <button
+              type="button"
+              class="btn-sm p-2 m-1"
+              (click)="this.localStorage.setItem('AUFacilityID', data?.id)"
+              [routerLink]="['/audit-pro/admin/facility-line']"
+            >
+              Lines
+            </button>
+            <button
+              type="button"
+              class="btn-sm p-2 m-1"
+              data-bs-toggle="modal"
+              (click)="onEdit(data)"
+              data-bs-target="#createTeamModal"
+            >
+              Edit
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

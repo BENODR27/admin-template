@@ -1,0 +1,147 @@
+<div class="row">
+  <div class="col-sm-12">
+    <h4>Permission</h4>
+
+    <div class="home-tab">
+      <div
+        class="d-sm-flex align-items-center justify-content-between border-bottom"
+      >
+        <div>
+          <div class="btn-wrapper">
+            <button
+              type="button"
+              class="btn btn-primary text-white me-0"
+              data-bs-toggle="modal"
+              data-bs-target="#permissioneditadd"
+            >
+              <i class="icon-plus"></i>Add
+            </button>
+            <div
+              class="modal fade"
+              id="permissioneditadd"
+              tabindex="-1"
+              aria-labelledby="modalLabel"
+            >
+              <div class="modal-dialog modal-fullscreen">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel">
+                      Create Permission
+                    </h5>
+                    <button
+                      type="button"
+                      class="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Close"
+                    ></button>
+                  </div>
+                  <div class="modal-body">
+                    <form [formGroup]="form" class="forms-sample">
+                      <div class="form-group">
+                        <label for="name">Name</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          formControlName="name"
+                          id="name"
+                          placeholder="Enter name"
+                        />
+                        <div class="form-group">
+                          <label for="application">Application</label>
+                          <select
+                            class="form-control"
+                            formControlName="application"
+                            id="application"
+                          >
+                            <option value="" hidden>Select Application</option>
+                            <option value="PMS">PMS</option>
+                            <option value="WMS">WMS</option>
+                            <option value="FPT">FPT</option>
+                            <option value="TT">TT</option>
+                            <option value="ADMIN">Admin</option>
+                            <option value="SUPERADMIN">Super Admin</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        class="btn btn-primary me-2"
+                        data-bs-dismiss="modal"
+                        (click)="create()"
+                      >
+                        Submit
+                      </button>
+                      <!-- <button class="btn btn-light" data-bs-dismiss="modal">Cancel</button> -->
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content tab-content-basic">
+        <div
+          class="tab-pane fade show active"
+          id="overview"
+          role="tabpanel"
+          aria-labelledby="overview"
+        >
+          @if(datas.length>0){
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>App</th>
+
+                  <th>Name</th>
+                  <th>Enabled</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of datas">
+                  <td>{{ row.id }}</td>
+                  <td>{{ row.appname }}</td>
+
+                  <td>{{ row.name }}</td>
+
+                  <td>
+                    <Button
+                      [ngClass]="
+                        'm-3 ' + row.enabled
+                          ? 'btn btn-success'
+                          : 'btn btn-warning'
+                      "
+                      >{{ row.enabled }}</Button
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-primary m-2"
+                      data-bs-toggle="modal"
+                      data-bs-target="#permissioneditadd"
+                      (click)="onEdit(row)"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      class="btn btn-primary m-2"
+                      (click)="deletePermission(row.id)"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

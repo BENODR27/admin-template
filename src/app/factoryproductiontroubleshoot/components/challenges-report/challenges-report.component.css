@@ -1,0 +1,10 @@
+.custom-table thead th {
+    background-color: #000000 !important; /* Change this to any color you want */
+    color: white !important; /* White text for contrast */
+    font-weight: normal !important; /* Make header text normal (not bold) */
+  }
+  
+  .custom-table tbody td {
+    font-weight: normal !important; /* Ensure table body text is also normal */
+  }
+  

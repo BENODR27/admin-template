@@ -1,0 +1,6 @@
+.table-responsive {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 400px; /* Adjust height as needed */
+  border: 1px solid #ddd; /* Optional: Add border for better visibility */
+}

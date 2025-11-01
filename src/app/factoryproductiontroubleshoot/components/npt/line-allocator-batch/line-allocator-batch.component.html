@@ -1,0 +1,490 @@
+<div>
+  <form [formGroup]="form">
+    <div class="row">
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="factory">Factory</label>
+
+          <select
+            id="facility"
+            class="form-control"
+            formControlName="selectedFacilityCode"
+            (click)="onFacilityChange()"
+          >
+            <option value="" *ngIf="this.authService.hasPermission('fptadmin')">
+              All
+            </option>
+            <ng-container *ngFor="let facility of facilityCodes.sort()">
+              <option [value]="facility">
+                {{ facility }}
+              </option>
+            </ng-container>
+          </select>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="workcenter">Workcenter</label>
+          <select
+            id="workcenter"
+            class="form-control"
+            formControlName="workcenter"
+          >
+            <option value="">All</option>
+
+            <option
+              [value]="workcenter"
+              *ngFor="let workcenter of selectedWorkcenters.sort()"
+            >
+              {{ workcenter }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="ieManagerId">IE Manager</label>
+          <select
+            id="ieManagerId"
+            class="form-control"
+            formControlName="ieManagerId"
+          >
+            <option value="">All</option>
+
+            <option [value]="data.empCode" *ngFor="let data of this.users">
+              {{ data.empName }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="ieExecutiveId">IE Executive</label>
+          <select
+            id="ieExecutiveId"
+            class="form-control"
+            formControlName="ieExecutiveId"
+          >
+            <option value="">All</option>
+
+            <option [value]="data.empCode" *ngFor="let data of this.users">
+              {{ data.empName }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between w-100">
+      <button class="btn-custom" (click)="fetchlineAllocatorsList()">
+        <span style="display: inline-flex; align-items: center">
+          Filter
+          <span class="material-icons" style="margin-left: 3px"
+            >filter_alt</span
+          >
+        </span>
+      </button>
+
+      <button
+        class="btn-reset btn btn-secondary"
+        type="button"
+        (click)="this.form.reset()"
+      >
+        <span style="display: inline-flex; align-items: center"></span>
+        <span
+          class="material-icons"
+          style="vertical-align: middle; margin-right: 3px"
+          >restore</span
+        >
+        Reset
+      </button>
+      <button
+        class="btn btn-primary"
+        [routerLink]="['/fpt/npt/line-updator-batch']"
+      >
+        Batch Line Updator
+      </button>
+      <button
+        class="btn btn-primary"
+        type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#lineAllocatorModal"
+        (click)="openAddModal()"
+        *ngIf="authService.hasRole('NPT-MASTER-ADMIN-ROLE')"
+      >
+        Batch Line Creator
+      </button>
+    </div>
+
+    <!-- <button
+        class="btn-sm btn-outline-secondary"
+        type="button"
+        (click)="exportTable()"
+      >
+        <span class="material-icons">download</span>
+      </button> -->
+  </form>
+
+  @if(lineAllocatorsList.length>0){
+  <div class="table-responsive" *ngIf="dataFetched">
+    <div class="table-scroll-container">
+      <table
+        id="lineAllocatorssTable"
+        class="table table-bordered custom-table"
+      >
+        <thead>
+          <tr>
+            <th>Factory</th>
+            <th>Old Plant</th>
+            <th>Line</th>
+            <th>Old Department</th>
+            <th>Current Line Type</th>
+            <th>MP</th>
+            <th>IE Manager ID</th>
+            <th>IE Manager Name</th>
+            <th>IE Executive ID</th>
+            <th>IE Executive Name</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of lineAllocatorsList" class="print-container">
+            <td>{{ row?.factory }}</td>
+            <td>{{ row?.oldPlant }}</td>
+            <td>{{ row?.line }}</td>
+            <td>{{ row?.oldDepartment }}</td>
+            <td>{{ row?.currentLineType }}</td>
+            <td>{{ row?.mp }}</td>
+            <td>{{ row?.ieManagerId }}</td>
+            <td>{{ row?.ieManagerName }}</td>
+            <td>{{ row?.ieExecutiveId }}</td>
+            <td>{{ row?.ieExecutiveName }}</td>
+            <td>
+              <div class="d-flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                  (click)="onDelete(row)"
+                  *ngIf="authService.hasRole('NPT-MASTER-ADMIN-ROLE')"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  }
+
+  <!-- Modal for Add/Edit/View Line Allocator -->
+  <div
+    class="modal fade"
+    id="lineAllocatorModal"
+    tabindex="-1"
+    aria-labelledby="lineAllocatorModalLabel"
+  >
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="lineAllocatorModalLabel">
+            BATCH LINE ALLOCATOR
+          </h1>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <form [formGroup]="lineAllocatorForm">
+          <div class="modal-body">
+            <div class="row" *ngIf="batchLines.length == 0">
+              <div class="col-6">
+                <div class="form-group">
+                  <label for="factory">Factory</label>
+                  <input
+                    id="factory"
+                    class="form-control"
+                    formControlName="factory"
+                    [readonly]="isViewMode"
+                    [attr.list]="'factoryList'"
+                    (change)="onFacilityChangeV2()"
+                    placeholder="Select Factory"
+                  />
+                  <datalist id="factoryList">
+                    <option
+                      *ngFor="let facility of facilityCodes.sort()"
+                      [value]="facility"
+                    >
+                      {{ facility }}
+                    </option>
+                  </datalist>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="form-group">
+                  <label for="oldPlant">Old Plant</label>
+                  <input
+                    id="oldPlant"
+                    class="form-control"
+                    formControlName="oldPlant"
+                    [readonly]="isViewMode"
+                    [attr.list]="'oldPlantList'"
+                    placeholder="Select Old Plant"
+                  />
+                  <datalist id="oldPlantList">
+                    <option
+                      *ngFor="let workcenter of selectedWorkcenters.sort()"
+                      [value]="workcenter"
+                    >
+                      {{ workcenter }}
+                    </option>
+                  </datalist>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-group">
+                  <label for="linePrefix">Line Prefix (Optional)</label>
+                  <input
+                    id="linePrefix"
+                    type="text"
+                    class="form-control"
+                    formControlName="linePrefix"
+                    [readonly]="isViewMode"
+                    placeholder="Eg:AW-"
+                  />
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-group">
+                  <label for="lineFrom">Line From</label>
+                  <input
+                    id="lineFrom"
+                    type="number"
+                    class="form-control"
+                    formControlName="lineFrom"
+                    [readonly]="isViewMode"
+                    placeholder="lineFrom"
+                  />
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-group">
+                  <label for="lineTo">Line To</label>
+                  <input
+                    id="lineTo"
+                    type="number"
+                    class="form-control"
+                    formControlName="lineTo"
+                    [readonly]="isViewMode"
+                    placeholder="lineTo"
+                  />
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="form-group">
+                  <label for="currentLineType">Current Line Type</label>
+                  <select
+                    id="currentLineType"
+                    class="form-control"
+                    formControlName="currentLineType"
+                    [disabled]="isViewMode"
+                  >
+                    <option value="" hidden>Select Line Type</option>
+                    <option value="Big">Big</option>
+                    <option value="Modular">Modular</option>
+                    <option value="Denim">Denim</option>
+                    <option value="Small">Small</option>
+                    <option value="AW">AW</option>
+                    <option value="Dancing">Dancing</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="form-group">
+                  <label for="oldDepartment">Old Department</label>
+                  <input
+                    id="oldDepartment"
+                    class="form-control"
+                    formControlName="oldDepartment"
+                    [readonly]="isViewMode"
+                    placeholder="Old Department"
+                  />
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="form-group">
+                  <label for="mp">MP</label>
+                  <input
+                    id="mp"
+                    class="form-control"
+                    formControlName="mp"
+                    [readonly]="isViewMode"
+                    placeholder="MP"
+                  />
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="ieManagerId">IE Manager ID</label>
+                  <div class="input-group">
+                    <input
+                      id="ieManagerId"
+                      class="form-control"
+                      formControlName="ieManagerId"
+                      [attr.list]="'managerIds'"
+                      [readonly]="isViewMode"
+                      (change)="onManagerIdChange()"
+                      placeholder="IE Manager Employee Code"
+                    />
+                    <datalist id="managerIds">
+                      <ng-container *ngFor="let data of this.users">
+                        <option
+                          *ngIf="data?.role == 'Manager'"
+                          [value]="data.empCode"
+                        >
+                          {{ data.empName }}
+                        </option></ng-container
+                      >
+                    </datalist>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="ieManagerName">IE Manager Name</label>
+                  <input
+                    id="ieManagerName"
+                    class="form-control"
+                    formControlName="ieManagerName"
+                    readonly
+                    placeholder="IE Manager Name"
+                  />
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="ieExecutiveId">IE Executive ID</label>
+                  <div class="input-group">
+                    <input
+                      id="ieExecutiveId"
+                      class="form-control"
+                      formControlName="ieExecutiveId"
+                      [attr.list]="'executiveIds'"
+                      [readonly]="isViewMode"
+                      (change)="onExecutiveIdChange()"
+                      placeholder="IE Executive Employee Code"
+                    />
+                    <datalist id="executiveIds">
+                      <ng-container *ngFor="let data of this.users">
+                        <option
+                          *ngIf="data?.role != 'Manager'"
+                          [value]="data.empCode"
+                        >
+                          {{ data.empName }}
+                        </option></ng-container
+                      >
+                    </datalist>
+                    <!-- <div class="input-group-append">
+                  <button
+                    class="btn btn-sm btn-secondary"
+                    type="button"
+                  >
+                    FILL
+                  </button>
+                </div> -->
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="ieExecutiveName">IE Executive Name</label>
+                  <input
+                    id="ieExecutiveName"
+                    readonly
+                    class="form-control"
+                    formControlName="ieExecutiveName"
+                    placeholder="IE Executive Name"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              @if(batchLines.length>0){
+              <div class="table-responsive">
+                <div class="table-scroll-container">
+                  <table class="table table-bordered custom-table">
+                    <thead>
+                      <tr>
+                        <th>Factory</th>
+                        <th>Old Plant</th>
+                        <th>Line</th>
+                        <th>Old Department</th>
+                        <th>Current Line Type</th>
+                        <th>MP</th>
+                        <th>IE Manager ID</th>
+                        <th>IE Manager Name</th>
+                        <th>IE Executive ID</th>
+                        <th>IE Executive Name</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let row of batchLines">
+                        <td>{{ row?.factory }}</td>
+                        <td>{{ row?.oldPlant }}</td>
+                        <td>{{ row?.line }}</td>
+                        <td>{{ row?.oldDepartment }}</td>
+                        <td>{{ row?.currentLineType }}</td>
+                        <td>{{ row?.mp }}</td>
+                        <td>{{ row?.ieManagerId }}</td>
+                        <td>{{ row?.ieManagerName }}</td>
+                        <td>{{ row?.ieExecutiveId }}</td>
+                        <td>{{ row?.ieExecutiveName }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              }
+            </div>
+          </div>
+        </form>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            *ngIf="
+              !isViewMode && lineAllocatorForm.valid && batchLines.length == 0
+            "
+            type="button"
+            class="btn btn-primary"
+            (click)="GENERATE()"
+          >
+            Generate
+          </button>
+          <button
+            *ngIf="
+              !isViewMode && lineAllocatorForm.valid && batchLines.length > 0
+            "
+            type="button"
+            class="btn btn-primary"
+            (click)="Upload()"
+            data-bs-dismiss="modal"
+          >
+            Upload
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

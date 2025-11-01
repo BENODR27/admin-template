@@ -1,0 +1,51 @@
+
+
+/* For larger screens (desktop view) */
+@media (min-width: 992px) {
+  .content-wrapper {
+      display: flex;
+  }
+  .col-lg-6 {
+      flex: 0 0 50%;
+      max-width: 50%;
+  }
+}
+
+/* For smaller screens (mobile view) */
+@media (max-width: 991px) {
+  .content-wrapper {
+      flex-direction: column;
+  }
+  .col-md-12 {
+      width: 100%;
+  }
+
+}
+
+/* Logo Wrapper (Centering the logo and setting its max size) */
+.logo-wrapper {
+  position: sticky; /* Position it absolutely within the image side */
+  top: 15%; /* Adjust the top position of the logo */
+  left: 75%;
+  transform: translateX(-50%); /* Center the logo horizontally */
+  max-width: 150px; /* Adjust max-width for logo */
+  width: 100%; /* Make the logo responsive */
+}
+
+/* For Mobile Devices: Adjust the logo size further */
+@media (max-width: 768px) {
+  .logo-wrapper {
+      top: 10%; /* Reduce the distance on smaller screens */
+      max-width: 120px; /* Make logo smaller on mobile */
+  }
+}
+
+/* Style for the Login Button */
+.loginbtn {
+  color: rgb(255, 255, 255);
+  background-color: #2EA690;
+}
+.text-center {
+  color: #2D4D59;
+  font-weight: 500;
+}

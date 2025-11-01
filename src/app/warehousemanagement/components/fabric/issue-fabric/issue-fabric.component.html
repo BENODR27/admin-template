@@ -1,0 +1,175 @@
+<!-- QR Scanner -->
+<div *ngIf="isScannerActive" class="scanner-container">
+  <app-qr-scanner (scanSuccess)="onScanSuccess($event)"></app-qr-scanner>
+</div>
+
+<form [formGroup]="form">
+  <div class="row">
+    <div class="col-12 mb-1">
+      <div class="form-group">
+        <label for="warehouseId">Select wareHouse</label>
+
+        <div class="input-group">
+          <select
+            id="warehouseId"
+            class="form-control"
+            formControlName="warehouseId"
+            (change)="onWarehouseChange($event)"
+          >
+            <ng-container *ngFor="let warehouse of warehouses">
+              <!-- @if(authService.hasPermission(warehouse.warehouseId)){ -->
+              <option value="{{ warehouse.id }}">
+                {{ warehouse.wareHouseName }}
+              </option>
+              <!-- } -->
+            </ng-container>
+          </select>
+          <button
+            class="btn-success btn-sm"
+            type="button"
+            (click)="fetchFabricCollections()"
+          >
+            <span class="material-icons">filter_list</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Pallet ID -->
+    <div class="col-12 mb-1">
+      <div class="form-group">
+        <label for="palletId">Pallet ID</label>
+        <div class="input-group">
+          <input
+            type="text"
+            id="palletId"
+            formControlName="palletId"
+            class="form-control"
+            placeholder="Enter Pallet ID"
+          />
+          <button
+            class="btn-primary btn-sm"
+            type="button"
+            (click)="toggleScanner('palletId')"
+          >
+            <span class="material-icons">qr_code_scanner</span>
+          </button>
+          <button
+            class="btn-success btn-sm"
+            type="button"
+            (click)="fetchFabricCollections()"
+          >
+            <span class="material-icons">filter_list</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FactoryId -->
+    <!-- Factory Selection -->
+    <div class="col-12 mb-1">
+      <div class="form-group">
+        <label for="facility">Select Factory To Issue</label>
+        <select id="facility" class="form-control" formControlName="facility">
+          <ng-container *ngFor="let factory of factories">
+            <!-- @if(authService.hasPermission(factory.name )){ -->
+            <option value="{{ factory.name }}">
+              {{ factory.name }}
+            </option>
+            <!-- } -->
+          </ng-container>
+        </select>
+      </div>
+    </div>
+  </div>
+</form>
+@if(fabrics.length>0){
+
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Balance Qty</th>
+        <th>Issue Qty</th>
+        <th>Issue</th>
+        <th>Invoice</th>
+        <th>Style</th>
+        <th>OC</th>
+        <th>Lot</th>
+        <th>Total Qty</th>
+        <th>Fabric Ref</th>
+        <th>ColorName</th>
+        <th>PO</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of fabrics">
+        <td>
+          {{
+            row.balanceQty -
+              (inputIssueQty[row.id] > 0 ? inputIssueQty[row.id] : 0 || 0)
+          }}
+        </td>
+        <td>
+          <div class="input-group flex-nowrap">
+            <input
+              type="number"
+              class="form-control"
+              name="issueQty"
+              [(ngModel)]="inputIssueQty[row.id]"
+            />
+            <button
+              class="btn btn-sm btn-primary"
+              type="button"
+              [disabled]="
+                !inputIssueQty[row.id] ||
+                inputIssueQty[row.id] < 0 ||
+                inputIssueQty[row.id] > row.balanceQty
+              "
+              (click)="
+                onissueFabaricToFactory(
+                  row.id,
+                  row,
+                  row.shadeLot,
+                  inputIssueQty[row.id],
+                  row.balanceQty,
+                  row.issuedQty
+                )
+              "
+            >
+              GO
+            </button>
+          </div>
+        </td>
+
+        <td>
+          <button
+            class="btn btn-sm btn-primary"
+            type="button"
+            (click)="
+              onissueFabaricToFactory(
+                row.id,
+                row,
+                row.shadeLot,
+                row.balanceQty,
+                row.balanceQty,
+                row.issuedQty
+              )
+            "
+          >
+            Full
+          </button>
+        </td>
+
+        <td>{{ row.invoiceNo }}</td>
+        <td>{{ row.styleName }}</td>
+        <td>{{ row.ocNo }}</td>
+        <td>{{ row.shadeLot }}</td>
+        <td>{{ row.totalQty }}</td>
+        <td>{{ row?.fabricRef }}</td>
+        <td>{{ row?.colorName }}</td>
+        <td>{{ row?.poNo }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+}

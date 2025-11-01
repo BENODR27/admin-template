@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="row p-3" *ngFor="let label of capaFields; let i = index">
+    <div class="col-md-4">
+      <label class="form-label">{{ label }}</label>
+    </div>
+    <div class="col-md-8">
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="capaEntries[i]"
+        [placeholder]="'Enter CAPA'"
+      />
+    </div>
+  </div>
+  <button
+    (click)="onSubmit()"
+    type="submit"
+    class="btn btn-primary"
+  >
+    <span
+      class="material-icons"
+      style="vertical-align: middle; margin-right: 4px"
+      >send</span
+    >
+    Submit
+  </button>
+</div>

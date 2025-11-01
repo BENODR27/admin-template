@@ -1,0 +1,469 @@
+<div class="d-flex flex-column min-vh-100 p-3">
+  <!-- Breadcrumb -->
+  <div
+    class="d-flex justify-content-end p-2 animate__animated animate__fadeInDown"
+  >
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/red-tag/audit-schedule']" class="bclr"
+            >Red Tag Audit Schedule</a
+          >
+        </li>
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/red-tag/audit']" class="bclr"
+            >Red Tag Audit</a
+          >
+        </li>
+        <li class="breadcrumb-item bclrcu" aria-current="page">
+          Auditing Screen
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="row animate__animated animate__fadeInUp animate__faster g-3">
+    <div class="col-12">
+      <div class="card shadow-sm border-0 rounded-4 hover-card">
+        <div class="card-body">
+          <form class="row g-3">
+            <!-- Facility -->
+            <div class="col-md-3">
+              <label for="facility" class="form-label fw-semibold"
+                >Facility</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="facility"
+                [value]="this.data?.schedule?.facility?.name"
+                readonly
+              />
+            </div>
+            <!-- Department -->
+            <div class="col-md-3">
+              <label for="department" class="form-label fw-semibold"
+                >Department</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="department"
+                [value]="this.data?.location?.department?.name"
+                readonly
+              />
+            </div>
+            <!-- Auditor ID -->
+            <div class="col-md-3">
+              <label for="auditorId" class="form-label fw-semibold"
+                >Auditor ID</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="auditorId"
+                [value]="this.data?.auditor"
+                readonly
+              />
+            </div>
+            <!-- Timestamp -->
+            <div class="col-md-3">
+              <label for="timestamp" class="form-label fw-semibold"
+                >Red Tag Audit Start Time</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="timestamp"
+                readonly
+                [value]="this.data?.createdAt"
+              />
+            </div>
+            <!-- Shift -->
+            <div class="col-md-3">
+              <label for="shift" class="form-label fw-semibold">Shift</label>
+              <input
+                id="shift"
+                class="form-control"
+                type="text"
+                [value]="this.data?.shift?.name"
+                readonly
+              />
+            </div>
+            <!-- Location -->
+            <div class="col-md-3">
+              <label for="location" class="form-label fw-semibold"
+                >Location</label
+              >
+              <input
+                id="location"
+                class="form-control"
+                type="text"
+                [value]="this.data?.location?.name"
+                readonly
+              />
+            </div>
+            <!-- Sub Location -->
+            <div class="col-md-3" *ngIf="this.subLocations?.length > 0">
+              <label for="subLocation" class="form-label fw-semibold"
+                >Sub Location</label
+              >
+              <input id="subLocation" class="form-control" type="text" />
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container-fluid">
+    <div class="row mt-3 g-3 h-100">
+      <div class="col-12 col-md-3 d-flex animate__animated animate__fadeInLeft">
+        <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+          <div class="card-body">
+            <div
+              *ngIf="
+                this.data?.location?.redTagQuestionGroup?.images &&
+                this.data?.location?.redTagQuestionGroup?.images.length > 0
+              "
+              id="carousel-1"
+              class="carousel slide"
+              data-bs-ride="carousel"
+              style="max-width: 200px; border-radius: 10px; overflow: hidden"
+            >
+              <div class="carousel-inner">
+                <div
+                  *ngFor="
+                    let image of this.data?.location?.redTagQuestionGroup
+                      ?.images;
+                    let j = index
+                  "
+                  class="carousel-item"
+                  [class.active]="j === 0"
+                >
+                  <img
+                    [src]="
+                      apiUrl +
+                      '/api/ss/uploads/au/question-group/images/' +
+                      image
+                    "
+                    class="d-block w-100"
+                    style="object-fit: cover; height: 120px"
+                    alt="image {{ j + 1 }}"
+                  />
+                </div>
+              </div>
+
+              <!-- Controls -->
+              <button
+                class="carousel-control-prev"
+                type="button"
+                [attr.data-bs-target]="'#carousel-1'"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                [attr.data-bs-target]="'#carousel-1'"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Description Column -->
+      <div class="col-12 col-md-3 d-flex animate__animated animate__fadeInLeft">
+        <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">Description</h5>
+            <p class="text-muted">
+              {{
+                this.data?.location?.redTagQuestionGroup?.description ??
+                  " ---- "
+              }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Red Tag Audit Questions Column -->
+      <div
+        class="col-12 col-md-6 d-flex animate__animated animate__fadeInRight"
+      >
+        <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">Questions</h5>
+            <ol class="ps-3 lh-lg">
+              <li
+                *ngFor="
+                  let data of this.data?.location?.redTagQuestionGroup
+                    ?.questions
+                "
+              >
+                {{ data?.content }}
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoring Section -->
+    <div class="row g-3 mt-3 animate__animated animate__fadeInUp">
+      <div class="card shadow-sm border-0 rounded-4 p-3">
+        <div class="row align-items-center">
+          <div class="col-12 col-md-2 text-center fw-bold fs-5">Scoring</div>
+          <div
+            class="col-12 col-md-10 d-flex flex-wrap justify-content-center justify-content-md-start gap-4"
+          >
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check1"
+                [(ngModel)]="this.scores.cbox1"
+                [disabled]="true"
+              />
+            </div>
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check2"
+                [(ngModel)]="this.scores.cbox2"
+                [disabled]="true"
+              />
+            </div>
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check3"
+                [(ngModel)]="this.scores.cbox3"
+                [disabled]="true"
+              />
+            </div>
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check4"
+                [(ngModel)]="this.scores.cbox4"
+                [disabled]="true"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="correctiveAction" *ngIf="this.isCorrectiveActionEnabled">
+      <!-- Corrective Action Section -->
+      <div class="row g-3 mt-2 animate__animated animate__fadeInUp">
+        <div class="card shadow-sm border-0 rounded-4 p-3">
+          <h5 class="fw-bold mb-2">Corrective Action</h5>
+          <p class="text-muted mb-3">
+            Upload relevant images and add remarks for the audit.
+          </p>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="imageUploadFindings" class="form-label fw-semibold"
+                >Upload Images</label
+              >
+              <input
+                class="btn btn-secondary"
+                type="file"
+                class="form-control"
+                accept="image/*"
+                multiple
+              />
+              <br /><br />
+
+              <!-- Image Previews Before Upload -->
+              <div *ngIf="imagePreviews.length">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                  <img
+                    *ngFor="let preview of imagePreviews"
+                    [src]="preview"
+                    alt="Preview"
+                    style="
+                      max-width: 150px;
+                      height: auto;
+                      border: 1px solid #ddd;
+                      padding: 5px;
+                    "
+                  />
+                </div>
+              </div>
+
+              <br />
+              <small class="text-muted">You can upload multiple images.</small>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="reason" class="form-label fw-semibold">Reason</label>
+              <textarea
+                id="reason"
+                class="form-control"
+                rows="4"
+                placeholder="Enter your reason here..."
+              ></textarea>
+            </div>
+            <div class="col-12">
+              <div
+                id="imagePreviewFindings"
+                class="d-flex flex-wrap gap-2"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end mt-3 mb-3">
+        <button class="btn btn-primary w-100 w-md-auto">SUBMIT</button>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3 g-3 h-100" *ngIf="this.data?.finding?.images.length > 0">
+    <h5 class="fw-bold mb-3">Findings :</h5>
+
+    <div class="col-12 col-md-6 d-flex animate__animated animate__fadeInLeft">
+      <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+        <div class="card-body">
+          <div
+            *ngIf="
+              this.data?.finding?.images &&
+              this.data?.finding?.images.length > 0
+            "
+            id="carousel-1"
+            class="carousel slide"
+            data-bs-ride="carousel"
+            style="max-width: 200px; border-radius: 10px; overflow: hidden"
+          >
+            <div class="carousel-inner">
+              <div
+                *ngFor="let image of this.data?.finding?.images; let j = index"
+                class="carousel-item"
+                [class.active]="j === 0"
+              >
+                <img
+                  [src]="
+                    apiUrl + '/api/ss/uploads/au/redtagfindings/images/' + image
+                  "
+                  class="d-block w-100"
+                  style="object-fit: cover; height: 120px"
+                  alt="image {{ j + 1 }}"
+                />
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <button
+              class="carousel-control-prev"
+              type="button"
+              [attr.data-bs-target]="'#carousel-1'"
+              data-bs-slide="prev"
+            >
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              [attr.data-bs-target]="'#carousel-1'"
+              data-bs-slide="next"
+            >
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Description Column -->
+    <div class="col-12 col-md-6 d-flex animate__animated animate__fadeInLeft">
+      <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+        <div class="card-body">
+          <h5 class="fw-bold mb-3">Reason</h5>
+          <p class="text-muted">
+            {{ this.data?.finding?.reason ?? " ---- " }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="row mt-3 g-3 h-100"
+    *ngIf="this.data?.correctiveAction?.images.length"
+  >
+    <h5 class="fw-bold mb-3">Corrective Actions :</h5>
+
+    <div class="col-12 col-md-6 d-flex animate__animated animate__fadeInLeft">
+      <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+        <div class="card-body">
+          <div
+            *ngIf="
+              this.data?.correctiveAction?.images &&
+              this.data?.correctiveAction?.images.length > 0
+            "
+            id="carousel-1"
+            class="carousel slide"
+            data-bs-ride="carousel"
+            style="max-width: 200px; border-radius: 10px; overflow: hidden"
+          >
+            <div class="carousel-inner">
+              <div
+                *ngFor="
+                  let image of this.data?.correctiveAction?.images;
+                  let j = index
+                "
+                class="carousel-item"
+                [class.active]="j === 0"
+              >
+                <img
+                  [src]="
+                    apiUrl + '/api/ss/uploads/au/redtagcaction/images/' + image
+                  "
+                  class="d-block w-100"
+                  style="object-fit: cover; height: 120px"
+                  alt="image {{ j + 1 }}"
+                />
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <button
+              class="carousel-control-prev"
+              type="button"
+              [attr.data-bs-target]="'#carousel-1'"
+              data-bs-slide="prev"
+            >
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              [attr.data-bs-target]="'#carousel-1'"
+              data-bs-slide="next"
+            >
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Description Column -->
+    <div class="col-12 col-md-6 d-flex animate__animated animate__fadeInLeft">
+      <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+        <div class="card-body">
+          <h5 class="fw-bold mb-3">Message</h5>
+          <p class="text-muted">
+            {{ this.data?.correctiveAction?.message ?? " ---- " }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

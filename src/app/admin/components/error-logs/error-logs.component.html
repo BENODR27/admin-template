@@ -1,0 +1,22 @@
+<div class="table-responsive mt-4">
+  <table class="table table-bordered custom-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Employee Code</th>
+        <th>Facility</th>
+        <th>Message</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of datas">
+        <td>{{ data.id }}</td>
+        <td>{{ data.empCode }}</td>
+        <td>{{ data.facilty }}</td>
+        <td>{{ data.message }}</td>
+        <td>{{ data.createdAt | date : "short" }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

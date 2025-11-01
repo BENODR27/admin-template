@@ -1,0 +1,547 @@
+<div *ngIf="isScannerActive" class="scanner-container">
+  <app-qr-scanner (scanSuccess)="onScanSuccess($event)"></app-qr-scanner>
+</div>
+
+<form [formGroup]="form" enctype="multipart/form-data">
+  <div class="row">
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="factory">Facility</label>
+        <select
+          id="factory"
+          class="form-control"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="selectedFacility"
+          (change)="updateFacilities()"
+        >
+          <option value="" hidden>Select Facility</option>
+          <option *ngFor="let facility of getFacilities()" [value]="facility">
+            {{ facility }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="workcenter">Workcenter</label>
+        <select
+          id="workcenter"
+          class="form-control"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="selectedWorkcenter"
+        >
+          <option value="" hidden>Select Workcenter</option>
+          <option *ngFor="let workcenter of workcenters" [value]="workcenter">
+            {{ workcenter }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="department">Department</label>
+        <select
+          id="department"
+          class="form-control"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="selectedDepartment"
+          (change)="updateProcesses()"
+        >
+          <option value="" hidden>Select Department</option>
+          <option
+            *ngFor="let department of departments"
+            [value]="department.name"
+          >
+            {{ department.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="process">Process</label>
+        <select
+          id="department"
+          class="form-control"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="selectedProcess"
+          (change)="updateapps()"
+        >
+          <option value="" hidden>Select Process</option>
+          <option *ngFor="let process of processes" [value]="process?.name">
+            {{ process?.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="tickettype">Ticket Type</label>
+        <select
+          id="tickettype"
+          class="form-control"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="selectedTicketType"
+          (change)="updateIssues()"
+        >
+          <option value="" hidden>Select Ticket Type</option>
+          <option *ngFor="let ticket of ticketTypes" [value]="ticket?.name">
+            {{ ticket?.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="issue">Issue</label>
+        <select
+          id="issue"
+          class="form-control"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="selectedIssue"
+        >
+          <option value="" hidden>Select Issue</option>
+          <option *ngFor="let issue of issues" [value]="issue.name">
+            {{ issue.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="location">Location</label>
+        <select
+          id="location"
+          class="form-control"
+          formControlName="locationName"
+        >
+          <option value="" hidden>Select Location</option>
+          <option value="Ground Floor">Ground Floor</option>
+          <option value="Plant 1">Plant 1</option>
+          <option value="Plant 2">Plant 2</option>
+          <option value="Plant 3">Plant 3</option>
+          <option value="Plant 4">Plant 4</option>
+          <option value="1st Floor">1st Floor</option>
+          <option value="2nd Floor">2nd Floor</option>
+          <option value="3rd Floor">3rd Floor</option>
+          <option value="PPA Area">PPA Area</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <!-- Second Row: Additional Inputs and New Button -->
+  <div class="row pt-3">
+    <div
+      class="col-md-12 col-lg-3"
+      *ngIf="
+        selectedTicketType == 'Application' || selectedTicketType == 'Server'
+      "
+    >
+      <div class="form-group">
+        <label for="Application Name">Application Name</label>
+        <select id="appName" class="form-control" formControlName="appName">
+          <option value="" hidden>Select App</option>
+          <option [value]="app" *ngFor="let app of applications">
+            {{ app }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-lg-3" *ngIf="selectedTicketType == 'Dashboard'">
+      <div class="form-group">
+        <label for="BI Name">BI Name</label>
+        <select id="biName" class="form-control" formControlName="biName">
+          <option value="" hidden>Select BI</option>
+          <option [value]="bi" *ngFor="let bi of powerbis">
+            {{ bi }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div
+      class="col-md-12 col-lg-3"
+      *ngIf="
+        selectedTicketType == 'Application' ||
+        selectedTicketType == 'RFID Tunnel'
+      "
+    >
+      <div class="form-group">
+        <label for="Brand">Brand</label>
+        <select
+          id="Brand"
+          class="form-control"
+          formControlName="brand"
+          (change)="fetchvwOrderStyles()"
+        >
+          <option value="" hidden>Select brand</option>
+          <option [value]="brand" *ngFor="let brand of brands.sort()">
+            {{ brand }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div
+      class="col-md-12 col-lg-3"
+      *ngIf="
+        selectedTicketType == 'Application' ||
+        selectedTicketType == 'RFID Tunnel'
+      "
+    >
+    <div class="form-group">
+      <label for="Style">Style</label>
+  
+      <input
+        id="Style"
+        class="form-control"
+        formControlName="style"
+        list="styleList"
+        placeholder="Select style"
+      />
+  
+      <datalist id="styleList">
+        <option *ngFor="let style of styles" [value]="style"></option>
+      </datalist>
+    </div>
+  </div>
+
+    <div
+      class="col-md-12 col-lg-3"
+      *ngIf="
+        selectedTicketType == 'Application' ||
+        selectedTicketType == 'RFID Tunnel'
+      "
+    >
+      <div class="form-group">
+  <label for="OC">OC</label>
+
+  <input
+    id="oc"
+    class="form-control"
+    formControlName="oc"
+    list="ocList"
+    placeholder="Select oc"
+  />
+
+  <datalist id="ocList">
+    <option *ngFor="let oc of ocs" [value]="oc"></option>
+  </datalist>
+</div>
+    </div>
+
+    <div
+      class="col-md-12 col-lg-3"
+      *ngIf="
+        selectedTicketType == 'Application' ||
+        selectedTicketType == 'RFID Tunnel'
+      "
+    >
+    <div class="form-group">
+      <label for="PO">PO</label>
+    
+      <input
+        id="po"
+        class="form-control"
+        formControlName="po"
+        list="poList"
+        placeholder="Select po"
+      />
+    
+      <datalist id="poList">
+        <option *ngFor="let po of pos" [value]="po"></option>
+      </datalist>
+    </div>
+    </div>
+
+    <div
+      class="col-md-12 col-lg-3"
+      *ngIf="
+        selectedTicketType == 'Application' ||
+        selectedTicketType == 'RFID Tunnel'
+      "
+    >
+    <div class="form-group">
+      <label for="Color">Color</label>
+    
+      <input
+        id="color"
+        class="form-control" 
+        formControlName="color"
+        list="colorList"
+        placeholder="Select color"
+      />
+      <datalist id="colorList">
+        <option *ngFor="let color of colors" [value]="color"></option>
+      </datalist>
+    </div>    
+    </div>
+
+    <div class="col-md-12 col-lg-3" *ngIf="selectedTicketType == 'Hardware'">
+      <div class="form-group">
+        <label for="scanInput">HardwareId scan</label>
+        <div class="input-group">
+          <input
+            type="text"
+            id="scanInput"
+            class="form-control"
+            [ngModelOptions]="{ standalone: true }"
+            [(ngModel)]="hardwareId"
+            placeholder="Scan or Enter Barcode"
+          />
+          <button class="btn-primary" type="button" (click)="toggleScanner()">
+            <span class="material-icons">qr_code_scanner</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12 col-lg-3" *ngIf="selectedTicketType == 'Trendz'">
+        <div class="form-group">
+          <label for="Emp ID">Emp ID</label>
+          <input
+            type="text"
+            id="Emp ID"
+            class="form-control"
+            formControlName="empId"
+          />
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-3" *ngIf="selectedTicketType == 'Trendz'">
+        <div class="form-group">
+          <label for="Trendz UserName">Trendz UserName</label>
+          <input
+            type="text"
+            id="Trendz UserName"
+            class="form-control"
+            formControlName="trendzUserName"
+          />
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-3" *ngIf="selectedTicketType == 'Trendz'">
+        <div class="form-group">
+          <label for="Email ID">Email ID</label>
+          <input
+            type="text"
+            id="Email ID"
+            class="form-control"
+            formControlName="trendzuseremailId"
+          />
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-3" *ngIf="selectedTicketType == 'Trendz'">
+        <div class="form-group">
+          <label for="Trendz Report">Trendz Report</label>
+
+          <select
+            id="trendzReport"
+            class="form-control"
+            formControlName="trendzReport"
+          >
+            <option value="" hidden>Select trendz Report</option>
+            <option [value]="report" *ngFor="let report of trendzReport">
+              {{ report }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-3">
+        <div class="form-group">
+          <label for="remarks">Remarks</label>
+          <textarea
+            id="remarks"
+            class="form-control"
+            formControlName="remarks"
+            rows="4"
+            style="min-height: 40px"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col">
+            <div>
+              <!-- Image Upload Section -->
+              <div class="form-group">
+                <label
+                  >Select Files (.xlsx, .xls, .docx,.pdf) - (2 MB size
+                  limit)</label
+                >
+                <input
+                  class="btn btn-secondary"
+                  type="file"
+                  class="form-control"
+                  (change)="onFilesSelect($event)"
+                  accept=".xlsx, .xls, .docx,.pdf"
+                  multiple
+                />
+
+                <br /><br />
+
+                <!-- Image Previews Before Upload -->
+                <div *ngIf="filePreviews.length">
+                  <ul class="list-group">
+                    <li
+                      class="list-group-item"
+                      *ngFor="let preview of filePreviews"
+                    >
+                      {{ preview }}
+                    </li>
+                  </ul>
+                </div>
+
+                <br />
+                <!-- <button (click)="uploadImages()">Upload Images</button> -->
+
+                <!-- Uploaded Images Preview -->
+                <div *ngIf="uploadedImageUrls.length">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                    <img
+                      *ngFor="let url of uploadedImageUrls"
+                      [src]="url"
+                      alt="Uploaded Image"
+                      style="
+                        max-width: 150px;
+                        height: auto;
+                        border: 1px solid #ddd;
+                        padding: 5px;
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div>
+              <!-- Image Upload Section -->
+              <div class="form-group">
+                <label>Select Images (1 MB size limit)</label>
+                <input
+                  class="btn btn-secondary"
+                  type="file"
+                  class="form-control"
+                  (change)="onImagesSelect($event)"
+                  accept="image/*"
+                  multiple
+                />
+                <br /><br />
+
+                <!-- Image Previews Before Upload -->
+                <div *ngIf="imagePreviews.length">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                    <img
+                      *ngFor="let preview of imagePreviews"
+                      [src]="preview"
+                      alt="Preview"
+                      style="
+                        max-width: 150px;
+                        height: auto;
+                        border: 1px solid #ddd;
+                        padding: 5px;
+                      "
+                    />
+                  </div>
+                </div>
+
+                <br />
+                <!-- <button (click)="uploadImages()">Upload Images</button> -->
+
+                <!-- Uploaded Images Preview -->
+                <div *ngIf="uploadedImageUrls.length">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                    <img
+                      *ngFor="let url of uploadedImageUrls"
+                      [src]="url"
+                      alt="Uploaded Image"
+                      style="
+                        max-width: 150px;
+                        height: auto;
+                        border: 1px solid #ddd;
+                        padding: 5px;
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <!-- Video Upload Section -->
+            <div class="form-group">
+              <label for="Trendz Report">Upload Video (3 MB size limit)</label>
+
+              <input
+                class="btn btn-secondary"
+                type="file"
+                class="form-control"
+                (change)="onVideoSelect($event)"
+                accept="video/*"
+              />
+              <br /><br />
+
+              <!-- Video Preview Before Upload -->
+              <div *ngIf="videoPreview">
+                <video
+                  [src]="videoPreview"
+                  controls
+                  style="
+                    max-width: 300px;
+                    height: auto;
+                    border: 1px solid #ddd;
+                    padding: 5px;
+                  "
+                ></video>
+              </div>
+
+              <br />
+              <!-- <button (click)="uploadVideo()">Upload Video</button> -->
+
+              <!-- Uploaded Video Preview -->
+              <div *ngIf="uploadedVideoUrl">
+                <video
+                  [src]="uploadedVideoUrl"
+                  controls
+                  style="
+                    max-width: 300px;
+                    height: auto;
+                    border: 1px solid #ddd;
+                    padding: 5px;
+                  "
+                ></video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-12 d-flex justify-content-between">
+        <!-- Reset Button (on the left) with Icon -->
+        <button type="button" class="btn btn-secondary" (click)="resetForm()">
+          <span
+            class="material-icons"
+            style="vertical-align: middle; margin-right: 4px"
+            >restore</span
+          >
+          Reset
+        </button>
+
+        <!-- Submit Button (on the right) with Icon -->
+        <button type="submit" class="btn btn-primary" (click)="callReport()">
+          <span
+            class="material-icons"
+            style="vertical-align: middle; margin-right: 4px"
+            >send</span
+          >
+          Submit
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

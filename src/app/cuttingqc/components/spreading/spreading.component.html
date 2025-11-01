@@ -1,0 +1,188 @@
+<div class="container py-4">
+  <form [formGroup]="form">
+    <div class="row">
+      <!-- Left Half -->
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label for="fromDate">Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="Date"
+              formControlName="Date"
+              class="form-control"
+            />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="tableDropdown" class="form-label">Table:</label>
+          <select
+            id="tableDropdown"
+            class="form-select"
+            formControlName="table"
+            (change)="fetchvwOrderStyles()"
+          >
+            <option value="" hidden>Select Table</option>
+            <option *ngFor="let item of tables" [value]="item">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="styleDropdown" class="form-label">Style:</label>
+          <input
+            id="styleDropdown"
+            class="form-control"
+            list="stylesList"
+            formControlName="style"
+          />
+          <datalist id="stylesList">
+            <option *ngFor="let item of styles" [value]="item">
+              {{ item }}
+            </option>
+          </datalist>
+        </div>
+
+        <div class="mb-3">
+          <label for="colorDropdown" class="form-label">Color:</label>
+          <input
+            id="colorDropdown"
+            class="form-control"
+            list="colorsList"
+            formControlName="maincolor"
+          />
+          <datalist id="colorsList">
+            <option *ngFor="let item of colors" [value]="item">
+              {{ item }}
+            </option>
+          </datalist>
+        </div>
+
+        <div class="mb-3">
+          <label for="poDropdown" class="form-label">PO:</label>
+          <input
+            id="poDropdown"
+            class="form-control"
+            list="poList"
+            formControlName="po"
+          />
+          <datalist id="poList">
+            <option *ngFor="let item of pos" [value]="item">
+              {{ item }}
+            </option>
+          </datalist>
+        </div>
+
+        <div class="mb-3">
+          <label for="fabricGroupDropdown" class="form-label"
+            >Fabric Group:</label
+          >
+          <select
+            id="fabricGroupDropdown"
+            class="form-select"
+            formControlName="fabricGroup"
+          >
+            <option value="" hidden>Select Fabric Group</option>
+            <option
+              *ngFor="let item of ['BODY FABRIC', 'LINING FABRIC']"
+              [value]="item"
+            >
+              {{ item }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="cutNumberInput" class="form-label">Cut Number:</label>
+          <input
+            id="cutNumberInput"
+            type="text"
+            class="form-control"
+            formControlName="cutNumber"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          *ngIf="form.valid"
+          (click)="onSubmit()"
+          type="submit"
+          class="btn btn-primary"
+        >
+          <span
+            class="material-icons"
+            style="vertical-align: middle; margin-right: 4px"
+            >send</span
+          >
+          Submit
+        </button>
+      </div>
+
+      <!-- Right Half -->
+      <div class="col-md-6">
+        <fieldset class="border p-3">
+          <div
+            *ngFor="
+              let label of [
+                'Fabric',
+                'color',
+                'FaceSide',
+                'FabricDitrection',
+                'PlyAlignmentHeight',
+                'Plytension',
+                'SelvedgeAlignment',
+                'Bowing',
+                'layerstartEndalign',
+                'NarrowMaterial',
+                'UnevenSpreading',
+                'Splicingjoints',
+                'ShadeSeparation'
+              ]
+            "
+            class="border-bottom pb-3 mb-3"
+          >
+            <div class="d-flex justify-content-between align-items-center">
+              <!-- Label Section -->
+              <label class="form-label mb-0 flex-grow-1">
+                {{ splitCamelCase(label) }}
+              </label>
+              
+              <!-- Radio Buttons Section -->
+              <div class="form-check mx-2">
+                <input
+                  class="form-check-input custom-radio correct-radio"
+                  type="radio"
+                  [formControlName]="label"
+                  value="Correct"
+                  id="{{ label }}-Correct"
+                />
+                <label class="form-check-label" for="{{ label }}-Correct">Correct</label>
+              </div>
+              <div class="form-check mx-2">
+                <input
+                  class="form-check-input incorrect-radio"
+                  type="radio"
+                  [formControlName]="label"
+                  value="Incorrect"
+                  id="{{ label }}-Incorrect"
+                />
+                <label class="form-check-label" for="{{ label }}-Incorrect">Incorrect</label>
+              </div>
+              <div class="form-check mx-2">
+                <input
+                  class="form-check-input na-radio"
+                  type="radio"
+                  [formControlName]="label"
+                  value="N/A"
+                  id="{{ label }}-N/A"
+                />
+                <label class="form-check-label" for="{{ label }}-N/A">N/A</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>      
+    </div>
+  </form>
+</div>

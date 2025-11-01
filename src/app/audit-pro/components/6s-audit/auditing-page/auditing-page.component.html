@@ -1,0 +1,534 @@
+<div class="d-flex flex-column min-vh-100 p-3">
+  <!-- Breadcrumb -->
+  <div
+    class="d-flex justify-content-end p-2 animate__animated animate__fadeInDown"
+  >
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/6s/audit-schedule']" class="bclr"
+            >Audit Schedule</a
+          >
+        </li>
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/6s/audit']" class="bclr">Audit</a>
+        </li>
+        <li class="breadcrumb-item bclrcu" aria-current="page">
+          Auditing Screen
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Selection Section -->
+  <div class="row animate__animated animate__fadeInUp animate__faster g-3">
+    <div class="col-12">
+      <div class="card shadow-sm border-0 rounded-4 hover-card">
+        <div class="card-body">
+          <form class="row g-3" [formGroup]="form">
+            <!-- Facility -->
+            <div class="col-md-3">
+              <label for="facility" class="form-label fw-semibold"
+                >Facility</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="facility"
+                [value]="this.datas?.facility?.name"
+                readonly
+              />
+            </div>
+            <!-- Department -->
+            <div class="col-md-3">
+              <label for="department" class="form-label fw-semibold"
+                >Department</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="department"
+                [value]="this.datas?.department?.name"
+                readonly
+              />
+            </div>
+            <!-- Auditor ID -->
+            <div class="col-md-3">
+              <label for="auditorId" class="form-label fw-semibold"
+                >Auditor ID</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="auditorId"
+                formControlName="auditor"
+                [value]="this.auditBy"
+                readonly
+              />
+            </div>
+            <!-- Timestamp -->
+            <div class="col-md-3">
+              <label for="timestamp" class="form-label fw-semibold"
+                >Audit Start Time</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                formControlName="startTime"
+                id="timestamp"
+                readonly
+              />
+            </div>
+            <!-- Shift -->
+            <div class="col-md-3">
+              <label for="shift" class="form-label fw-semibold"
+                >Select Shift</label
+              >
+              <select
+                id="shift"
+                class="form-select"
+                formControlName="shiftId"
+                [disabled]="this.isQuestionSectionEnabled"
+              >
+                <option selected disabled>Choose...</option>
+                <option
+                  [value]="data?.id"
+                  *ngFor="let data of this.datas?.facility?.shifts"
+                >
+                  {{ data?.name }}
+                </option>
+              </select>
+            </div>
+            <!-- Location -->
+            <div class="col-md-3">
+              <label for="location" class="form-label fw-semibold"
+                >Select Location</label
+              >
+              <select
+                id="location"
+                class="form-select"
+                formControlName="locationId"
+                (change)="fetchQuestionGroup()"
+                [disabled]="this.isQuestionSectionEnabled"
+              >
+                <option selected disabled>Choose...</option>
+                <option
+                  [value]="data?.id"
+                  *ngFor="let data of this.datas?.department?.locations"
+                >
+                  {{ data?.name }}
+                </option>
+              </select>
+            </div>
+            <!-- Line -->
+            <div
+              class="col-md-3"
+              *ngIf="this.datas?.department?.isLineWiseAudit"
+            >
+              <label for="lineId" class="form-label fw-semibold"
+                >Select Line</label
+              >
+              <select
+                id="lineId"
+                class="form-select"
+                formControlName="lineId"
+                (change)="checkLine()"
+              >
+                <option value="" hidden>Select Line</option>
+                <option [value]="data?.id" *ngFor="let data of this.lines">
+                  {{ data?.name }}
+                </option>
+              </select>
+            </div>
+            <div class="col-md-3" *ngIf="this.subLocations?.length > 0">
+              <label for="subLocation" class="form-label fw-semibold"
+                >Select Sub Location</label
+              >
+              <select
+                id="subLocation"
+                class="form-select"
+                formControlName="subLocationId"
+                [disabled]="this.isQuestionSectionEnabled"
+              >
+                <option selected disabled>Choose...</option>
+                <option
+                  [value]="data?.id"
+                  *ngFor="let data of this.subLocations"
+                >
+                  {{ data?.name }}
+                </option>
+              </select>
+            </div>
+            <!-- Line -->
+            <!-- <div class="col-md-3">
+              <label for="line" class="form-label fw-semibold"
+                >Select Line</label
+              >
+              <select
+                id="line"
+                class="form-select"
+                [disabled]="this.isQuestionSectionEnabled"
+              >
+                <option selected disabled>Choose...</option>
+                <option>Line 1</option>
+                <option>Line 2</option>
+                <option>Line 3</option>
+              </select>
+            </div> -->
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT button -->
+  <div class="d-flex justify-content-end mt-3 mb-3">
+    <button
+      [disabled]="!(this.form.value?.shiftId && this.form.value?.locationId)"
+      class="btn btn-primary w-100 w-md-auto"
+      (click)="this.isQuestionSectionEnabled = true"
+      *ngIf="!this.isQuestionSectionEnabled"
+    >
+      NEXT
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container-fluid flex-grow-1 pb-5">
+    <div class="row mt-3 g-3 h-100" *ngIf="this.isQuestionSectionEnabled">
+      <div class="col-12 col-md-3 d-flex animate__animated animate__fadeInLeft">
+        <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+          <div class="card-body">
+            <div
+              *ngIf="questionGroup?.images && questionGroup?.images.length > 0"
+              id="carousel-1"
+              class="carousel slide"
+              data-bs-ride="carousel"
+              style="max-width: 200px; border-radius: 10px; overflow: hidden"
+            >
+              <div class="carousel-inner">
+                <div
+                  *ngFor="let image of questionGroup?.images; let j = index"
+                  class="carousel-item"
+                  [class.active]="j === 0"
+                >
+                  <img
+                    [src]="
+                      apiUrl +
+                      '/api/ss/uploads/au/question-group/images/' +
+                      image
+                    "
+                    class="d-block w-100"
+                    style="object-fit: cover; height: 120px"
+                    alt="image {{ j + 1 }}"
+                  />
+                </div>
+              </div>
+
+              <!-- Controls -->
+              <button
+                class="carousel-control-prev"
+                type="button"
+                [attr.data-bs-target]="'#carousel-1'"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                [attr.data-bs-target]="'#carousel-1'"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Description Column -->
+      <div class="col-12 col-md-3 d-flex animate__animated animate__fadeInLeft">
+        <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">Description</h5>
+            <p class="text-muted">
+              {{ questionGroup?.description ?? " ---- " }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Questions Column -->
+      <div
+        class="col-12 col-md-6 d-flex animate__animated animate__fadeInRight"
+      >
+        <div class="card shadow-sm border-0 rounded-4 flex-fill hover-card">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">Questions</h5>
+            <ol class="ps-3 lh-lg">
+              <li *ngFor="let data of questionGroup?.questions">
+                {{ data?.content }}
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoring Section -->
+    <div
+      class="row g-3 mt-3 animate__animated animate__fadeInUp"
+      *ngIf="this.isQuestionSectionEnabled"
+    >
+      <div class="card shadow-sm border-0 rounded-4 p-3">
+        <div class="row align-items-center">
+          <div class="col-12 col-md-2 text-center fw-bold fs-5">Scoring</div>
+          <div
+            class="col-12 col-md-10 d-flex flex-wrap justify-content-center justify-content-md-start gap-4"
+          >
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check1"
+                [(ngModel)]="this.scores.Safety"
+                [disabled]="!this.isScoreSectionEnabled"
+              />
+              <label class="form-check-label fw-semibold ms-2 fs-5" for="check1"
+                >Safety</label
+              >
+            </div>
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check2"
+                [(ngModel)]="this.scores.Sort"
+                [disabled]="!this.scores?.Safety || !this.isScoreSectionEnabled"
+              />
+              <label class="form-check-label fw-semibold ms-2 fs-5" for="check2"
+                >Sort</label
+              >
+            </div>
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check3"
+                [(ngModel)]="this.scores.SetinOrder"
+                [disabled]="!this.scores?.Safety || !this.isScoreSectionEnabled"
+              />
+              <label class="form-check-label fw-semibold ms-2 fs-5" for="check3"
+                >Set in Order</label
+              >
+            </div>
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check4"
+                [(ngModel)]="this.scores.Shine"
+                [disabled]="!this.scores?.Safety || !this.isScoreSectionEnabled"
+              />
+              <label class="form-check-label fw-semibold ms-2 fs-5" for="check4"
+                >Shine</label
+              >
+            </div>
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check5"
+                [(ngModel)]="this.scores.Standardize"
+                [disabled]="!this.scores?.Safety || !this.isScoreSectionEnabled"
+              />
+              <label class="form-check-label fw-semibold ms-2 fs-5" for="check5"
+                >Standardize</label
+              >
+            </div>
+            <div class="form-check big-check">
+              <input
+                class="form-check-input tick-check"
+                type="checkbox"
+                id="check6"
+                [(ngModel)]="this.scores.Sustain"
+                [disabled]="!this.scores?.Safety || !this.isScoreSectionEnabled"
+              />
+              <label class="form-check-label fw-semibold ms-2 fs-5" for="check6"
+                >Sustain</label
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEXT button -->
+    <div
+      class="d-flex justify-content-end mt-3 mb-3"
+      *ngIf="this.isQuestionSectionEnabled"
+    >
+      <button
+        *ngIf="
+          this.scores?.Safety +
+            this.scores?.Sort +
+            this.scores?.SetinOrder +
+            this.scores?.Shine +
+            this.scores?.Standardize +
+            this.scores?.Sustain <
+          6
+        "
+        class="btn btn-primary w-100 w-md-auto"
+        (click)="onSubmit('findings')"
+      >
+        Save & Upload Findings
+      </button>
+      <button
+        class="btn btn-primary w-100 w-md-auto"
+        (click)="onSubmit('back')"
+      >
+        Save and Back
+      </button>
+      <button class="btn btn-primary w-100 w-md-auto" (click)="onSubmit('new')">
+        Save and Start New Audit
+      </button>
+    </div>
+
+    <!-- Findings Section -->
+    <div
+      class="row g-3 mt-2 animate__animated animate__fadeInUp"
+      *ngIf="this.isFindingsSectionEnabled"
+    >
+      <div class="card shadow-sm border-0 rounded-4 p-3">
+        <h5 class="fw-bold mb-2">Findings</h5>
+        <p class="text-muted mb-3">
+          Upload relevant images and add reasons for the audit.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="imageUploadFindings" class="form-label fw-semibold"
+              >Upload Images</label
+            >
+            <input
+              class="btn btn-secondary"
+              type="file"
+              class="form-control"
+              (change)="onImagesSelect($event)"
+              accept="image/*"
+              multiple
+            />
+            <br /><br />
+
+            <!-- Image Previews Before Upload -->
+            <div *ngIf="imagePreviews.length">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <img
+                  *ngFor="let preview of imagePreviews"
+                  [src]="preview"
+                  alt="Preview"
+                  style="
+                    max-width: 150px;
+                    height: auto;
+                    border: 1px solid #ddd;
+                    padding: 5px;
+                  "
+                />
+              </div>
+            </div>
+
+            <br />
+            <small class="text-muted">You can upload multiple images.</small>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="reason" class="form-label fw-semibold">Reason</label>
+            <textarea
+              id="reason"
+              class="form-control"
+              rows="4"
+              placeholder="Enter your reason here..."
+            ></textarea>
+          </div>
+          <div class="col-12">
+            <div id="imagePreviewFindings" class="d-flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="d-flex justify-content-end mt-3 mb-3"
+      *ngIf="this.isFindingsSectionEnabled"
+    >
+      <!-- <button class="btn btn-primary w-100 w-md-auto" (click)="onSubmit()">
+        FINISH
+      </button> -->
+    </div>
+    <div id="correctiveAction" *ngIf="this.isCorrectiveActionEnabled">
+      <!-- Corrective Action Section -->
+      <div class="row g-3 mt-2 animate__animated animate__fadeInUp">
+        <div class="card shadow-sm border-0 rounded-4 p-3">
+          <h5 class="fw-bold mb-2">Corrective Action</h5>
+          <p class="text-muted mb-3">
+            Upload relevant images and add remarks for the audit.
+          </p>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="imageUploadFindings" class="form-label fw-semibold"
+                >Upload Images</label
+              >
+              <input
+                class="btn btn-secondary"
+                type="file"
+                class="form-control"
+                (change)="onImagesSelect($event)"
+                accept="image/*"
+                multiple
+              />
+              <br /><br />
+
+              <!-- Image Previews Before Upload -->
+              <div *ngIf="imagePreviews.length">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                  <img
+                    *ngFor="let preview of imagePreviews"
+                    [src]="preview"
+                    alt="Preview"
+                    style="
+                      max-width: 150px;
+                      height: auto;
+                      border: 1px solid #ddd;
+                      padding: 5px;
+                    "
+                  />
+                </div>
+              </div>
+
+              <br />
+              <small class="text-muted">You can upload multiple images.</small>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="reason" class="form-label fw-semibold">Reason</label>
+              <textarea
+                id="reason"
+                class="form-control"
+                rows="4"
+                placeholder="Enter your reason here..."
+              ></textarea>
+            </div>
+            <div class="col-12">
+              <div
+                id="imagePreviewFindings"
+                class="d-flex flex-wrap gap-2"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end mt-3 mb-3">
+        <button class="btn btn-primary w-100 w-md-auto">SUBMIT</button>
+      </div>
+    </div>
+  </div>
+</div>

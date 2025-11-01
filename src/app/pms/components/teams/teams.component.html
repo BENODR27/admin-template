@@ -1,0 +1,122 @@
+<div>
+  <button
+    class="btn btn-primary"
+    data-bs-toggle="modal"
+    data-bs-target="#createTeamModal"
+    (click)="isEditMode = false; form.reset()"
+  >
+    Add Team
+  </button>
+
+  <!-- Modal for creating/editing task type -->
+  <div
+    class="modal fade"
+    id="createTeamModal"
+    tabindex="-1"
+    aria-labelledby="createTeamModalLabel"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="createTeamModalLabel">
+            {{ isEditMode ? "Edit Team " : "Add Team " }}
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="form">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name:</label>
+              <input
+                id="name"
+                formControlName="name"
+                type="text"
+                class="form-control"
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            class="btn btn-success"
+            (click)="onSubmit()"
+            data-bs-dismiss="modal"
+            *ngIf="form.valid"
+          >
+            {{ isEditMode ? "Update" : "Submit" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table to display task types -->
+  <table class="table table-bordered mt-3 custom-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Topics</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="Teams.length === 0">
+        <td colspan="2" class="text-center">
+          <div class="no-data-animation"></div>
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+            <circle cx="30" cy="30" r="28" stroke="#dee2e6" stroke-width="4" />
+            <path
+              d="M20 35 Q30 45 40 35"
+              stroke="#6c757d"
+              stroke-width="2"
+              fill="none"
+            />
+            <circle cx="24" cy="27" r="2" fill="#6c757d" />
+            <circle cx="36" cy="27" r="2" fill="#6c757d" />
+          </svg>
+          <div class="mt-2 fw-bold text-secondary animate-fade-in">
+            No data found
+          </div>
+        </td>
+      </tr>
+      <tr *ngFor="let Team of Teams">
+        <td>{{ Team.name }}</td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-success"
+            [routerLink]="['/pms/team/topics']"
+            [queryParams]="{ teamId: Team.id }"
+          >
+            View
+          </button>
+        </td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-warning"
+            (click)="onEdit(Team)"
+            data-bs-toggle="modal"
+            data-bs-target="#createTeamModal"
+          >
+            Edit
+          </button>
+          <!-- <button type="button" class="btn btn-danger">Delete</button> -->
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

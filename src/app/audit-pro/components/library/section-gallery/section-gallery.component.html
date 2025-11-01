@@ -1,0 +1,103 @@
+<!-- Gallery Grid -->
+<div class="row g-4">
+  <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let data of datas">
+    <div class="card shadow-sm h-100 border-0 rounded-3 gallery-card">
+      <!-- Media Preview -->
+      <div class="media-wrapper position-relative">
+        <ng-container [ngSwitch]="data?.mediaType">
+          <!-- Image -->
+          <img
+            *ngSwitchCase="'image'"
+            [src]="data?.url || ''"
+            class="card-img-top rounded-top-3"
+            alt="Section Image"
+            style="height: 180px; object-fit: cover"
+          />
+
+          <!-- Video -->
+          <video
+            *ngSwitchCase="'video'"
+            [src]="data?.url || ''"
+            class="card-img-top rounded-top-3"
+            height="180"
+            controls
+          ></video>
+
+          <!-- PDF -->
+          <div
+            *ngSwitchCase="'pdf'"
+            class="d-flex justify-content-center align-items-center bg-light"
+            style="height: 180px"
+          >
+            <a
+              [href]="data?.url || ''"
+              target="_blank"
+              class="btn btn-outline-primary"
+            >
+              📄 View PDF
+            </a>
+          </div>
+
+          <!-- PPT -->
+          <div
+            *ngSwitchCase="'ppt'"
+            class="d-flex justify-content-center align-items-center bg-light"
+            style="height: 180px"
+          >
+            <a [href]="data?.url" target="_blank" class="btn btn-primary">
+              📊 View PPT
+            </a>
+          </div>
+
+          <!-- Link -->
+          <div
+            *ngSwitchCase="'link'"
+            class="d-flex justify-content-center align-items-center bg-light"
+            style="height: 180px"
+          >
+            <a
+              [href]="data?.url"
+              target="_blank"
+              class="text-decoration-none text-primary fw-semibold"
+            >
+              🔗 Open Link
+            </a>
+          </div>
+
+          <!-- Default -->
+          <div
+            *ngSwitchDefault
+            class="d-flex justify-content-center align-items-center bg-light text-muted"
+            style="height: 180px"
+          >
+            No Media Available
+          </div>
+        </ng-container>
+
+        <!-- Badge -->
+        <span
+          class="badge bg-primary position-absolute top-0 end-0 m-2 shadow-sm text-uppercase"
+          >{{ data?.mediaType || "N/A" }}</span
+        >
+      </div>
+
+      <!-- Content -->
+      <div class="card-body">
+        <h6 class="fw-bold text-dark mb-1 text-truncate">
+          {{ data?.title }}
+        </h6>
+        <p class="text-muted small mb-2">
+          {{ data?.description || "No description provided." }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- If no data -->
+<div
+  *ngIf="!datas?.length"
+  class="text-center text-muted py-5 fs-5 fw-semibold"
+>
+  No Data available.
+</div>

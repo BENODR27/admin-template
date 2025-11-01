@@ -1,0 +1,154 @@
+<!-- <div class="alert alert-info alert-dismissible fade show" role="alert">
+  <strong>WMS Version 1.0.0 Release Notes </strong>
+
+  <a (click)="showReleaseNotes()" class="alert-link clickable">click here </a>to
+  view.
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div> -->
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+  <strong
+    >The application will automatically log out after 8 hours from login
+    time, and you will be redirected to the login page again.
+  </strong>
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<div class="main-container">
+  <!-- Dropdowns Row: Top of Page -->
+  <div class="container mt-4">
+    <div class="row justify-content-center align-items-center g-3 flex-wrap">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <label for="warehouseSelect" class="form-label mb-1">
+          <strong>Select Warehouse:</strong>
+        </label>
+        <select
+          id="warehouseSelect"
+          class="form-select"
+          [ngModel]="selectedWarehouse"
+          (change)="onWarehouseChange($event)"
+        >
+          <option [ngValue]="null" disabled selected>
+            click here to select
+          </option>
+          <option *ngFor="let w of warehouses" [value]="w.id">
+            {{ w.wareHouseName }}
+          </option>
+        </select>
+      </div>
+      <!-- <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <label for="facilitySelect" class="form-label mb-1">
+          <strong>Select Facility:</strong>
+        </label>
+        <select
+          id="facilitySelect"
+          class="form-select"
+          [ngModel]="selectedFacility"
+          (change)="onFacilityChange($event)"
+        >
+          <option [ngValue]="null" disabled selected>Select Facility</option>
+          <option *ngFor="let f of facilities" [value]="f.id">
+            {{ f.name }}
+          </option>
+        </select>
+      </div> -->
+    </div>
+  </div>
+  <!-- Start Landing Page -->
+  <div class="landing-page">
+    <div class="content">
+      <div class="container">
+        <div class="info">
+          <h1>Welcome To WMS</h1>
+          <!-- <p class="text-dark clickable" (click)="showReleaseNotes()">
+            Version: 1.0.0
+          </p> -->
+          <p>
+            Your command center for managing Non Productive time ,And track
+            status and resolve issues
+          </p>
+
+          <!-- <button
+            class="explore"
+            [routerLink]="[
+              authService.hasPermission('PMS-MANAGER')
+                ? '/pms/department/tasks'
+                : '/pms/tasks'
+            ]"
+            routerLinkActive="router-link-active"
+          >
+            {{
+              authService.hasPermission("PMS-MANAGER")
+                ? "Explore Team Tasks"
+                : "My Tasks"
+            }}
+          </button> -->
+        </div>
+        <div class="image">
+          <img class="main-image" src="/assets/npt.webp" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Landing Page -->
+
+  <!-- Start Application Version and Release Notes -->
+  <div class="version-notes">
+    <div class="container">
+      <!-- <p class="text-dark clickable" (click)="showReleaseNotes()">
+        Version: 1.0.0
+      </p> -->
+    </div>
+  </div>
+  <!-- Modal Popup -->
+  <div class="modal" [class.show]="isModalVisible">
+    <div class="modal-content">
+      <span class="close" (click)="closeModal()">&times;</span>
+
+      <h4>Release Notes - Version: 1.0.0</h4>
+      <ul class="release-notes-list">
+        <li>
+          <strong>Enhanced User Interface:</strong> Improved UI for a better and
+          more intuitive user experience.
+        </li>
+        <li>
+          <strong>Edit Options:</strong> Added the ability to edit topics,
+          types, and tasks.
+        </li>
+        <li>
+          <strong>Task Editing Restrictions:</strong>
+          <ul>
+            <li>
+              Topics and types can be edited only when the task is in "Not
+              Started" status.
+            </li>
+            <li>Task name and description can be edited at any time.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Task Deletion:</strong> Tasks can only be deleted when they
+          are in "Not Started" status.
+        </li>
+      </ul>
+      <h4>Release Notes - Version:MVP</h4>
+      <ul class="release-notes-list">
+        <li><strong>Topics</strong> Create Topic option with list</li>
+        <li><strong>Types</strong> Create Type option with list</li>
+        <li><strong>Task</strong> Create Task option with list with filter</li>
+        <li><strong>Team Task</strong> Team Tasks List with Filter</li>
+        <li>
+          <strong>Department Task</strong> Department Tasks List with Filter
+        </li>
+      </ul>
+    </div>
+  </div>
+  <!-- End Application Version and Release Notes -->
+</div>

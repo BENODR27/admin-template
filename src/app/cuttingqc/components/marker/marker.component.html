@@ -1,0 +1,190 @@
+<div class="container py-4">
+  <form [formGroup]="form">
+    <div class="row">
+      <!-- Left Half -->
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label for="tableDropdown" class="form-label">Table:</label>
+          <select
+            id="tableDropdown"
+            class="form-select"
+            formControlName="table"
+          >
+            <option value="" hidden>Select Table</option>
+            <option *ngFor="let item of tables" [value]="item">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="brandInput" class="form-label">Brand:</label>
+          <input
+            type="search"
+            id="brandInput"
+            class="form-control"
+            list="brandList"
+            formControlName="brand"
+            (change)="fetchvwOrderStyles()"
+          />
+          <datalist id="brandList">
+            <option *ngFor="let item of brands" [value]="item">
+              {{ item }}
+            </option>
+          </datalist>
+        </div>
+        <div class="mb-3">
+          <label for="styleInput" class="form-label">Style:</label>
+          <input
+            type="search"
+            id="styleInput"
+            class="form-control"
+            list="styleList"
+            formControlName="style"
+            (input)="checkStyle()"
+          />
+          <datalist id="styleList">
+            <option *ngFor="let item of styles" [value]="item">
+              {{ item }}
+            </option>
+          </datalist>
+        </div>
+
+        <div class="mb-3">
+          <label for="colorInput" class="form-label">Color:</label>
+          <input
+            type="search"
+            id="colorInput"
+            class="form-control"
+            list="colorList"
+            formControlName="color"
+          />
+          <datalist id="colorList">
+            <option *ngFor="let item of colors" [value]="item">
+              {{ item }}
+            </option>
+          </datalist>
+        </div>
+
+        <div class="mb-3">
+          <label for="poInput" class="form-label">PO:</label>
+          <input
+            type="search"
+            id="poInput"
+            class="form-control"
+            list="poList"
+            formControlName="po"
+          />
+          <datalist id="poList">
+            <option *ngFor="let item of pos" [value]="item">
+              {{ item }}
+            </option>
+          </datalist>
+        </div>
+
+        <div class="mb-3">
+          <label for="fabricGroupDropdown" class="form-label"
+            >Fabric Group:</label
+          >
+          <select
+            id="fabricGroupDropdown"
+            class="form-select"
+            formControlName="fabricGroup"
+          >
+            <option value="" hidden>Select Fabric Group</option>
+            <option
+              *ngFor="let item of ['BODY FABRIC', 'LINING FABRIC']"
+              [value]="item"
+            >
+              {{ item }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="cutNumberInput" class="form-label">Cut Number:</label>
+          <input
+            id="cutNumberInput"
+            type="text"
+            class="form-control"
+            formControlName="cutNumber"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          *ngIf="form.valid"
+          (click)="onSubmit()"
+          type="submit"
+          class="btn btn-primary"
+        >
+          <span
+            class="material-icons"
+            style="vertical-align: middle; margin-right: 4px"
+            >send</span
+          >
+          Submit
+        </button>
+      </div>
+
+      <!-- Right Half -->
+      <div class="col-md-6">
+        <fieldset class="border p-3">
+          <div
+            *ngFor="
+              let label of [
+                'Ratio',
+                'GainLine',
+                'NoOfParts',
+                'NotchMark',
+                'CutMark',
+                'DotMark',
+                'MarkerPrint',
+                'MarkerWidthAgainstFabricWidth'
+              ]
+            "
+            class="border-bottom pb-3 mb-3"
+          >
+            <div class="d-flex align-items-center">
+              <!-- Label Section -->
+              <label class="form-label mb-0 flex-grow-1">
+                {{ splitCamelCase(label) }}
+              </label>
+      
+              <!-- Radio Buttons Section -->
+              <div class="form-check mx-2">
+                <input
+                  class="form-check-input custom-radio correct-radio"
+                  type="radio"
+                  [formControlName]="label"
+                  value="Correct"
+                  id="{{ label }}-Correct"
+                />
+                <label class="form-check-label" for="{{ label }}-Correct">Correct</label>
+              </div>
+              <div class="form-check mx-2">
+                <input
+                  class="form-check-input incorrect-radio"
+                  type="radio"
+                  [formControlName]="label"
+                  value="Incorrect"
+                  id="{{ label }}-Incorrect"
+                />
+                <label class="form-check-label" for="{{ label }}-Incorrect">Incorrect</label>
+              </div>
+              <div class="form-check mx-2">
+                <input
+                  class="form-check-input na-radio"
+                  type="radio"
+                  [formControlName]="label"
+                  value="N/A"
+                  id="{{ label }}-N/A"
+                />
+                <label class="form-check-label" for="{{ label }}-N/A">N/A</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>      
+    </div>
+  </form>
+</div>

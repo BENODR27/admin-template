@@ -1,0 +1,143 @@
+<!-- <div class="rec-btn" [routerLink]="['/audit-pro/red-tag/auditing-page']">
+  Download
+</div> -->
+
+<div>
+  <div class="d-flex justify-content-end mb-2">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/red-tag/audit-schedule']" class="bclr"
+            >Red Tag Audit Schedule</a
+          >
+        </li>
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/red-tag/audit']" class="bclr">Audits</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a class="bclr bclrcu">Summary report </a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row animate__animated animate__fadeInUp animate__faster g-3">
+    <div class="col-12">
+      <div class="shadow-sm border-0 rounded-4 hover-card">
+        <div class="card-body">
+          <form class="row g-3">
+            <div class="col-md-4">
+              <label for="title" class="form-label fw-semibold"
+                >Schedule Title</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                [value]="this.datas?.title"
+                readonly
+              />
+            </div>
+            <!-- Facility -->
+            <div class="col-md-4">
+              <label for="facility" class="form-label fw-semibold"
+                >Facility</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="facility"
+                [value]="this.datas?.facility?.name"
+                readonly
+              />
+            </div>
+            <!-- Department -->
+            <div class="col-md-4">
+              <label for="department" class="form-label fw-semibold"
+                >Department</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="department"
+                [value]="this.datas?.department?.name"
+                readonly
+              />
+            </div>
+            <div
+              class="col-md-3"
+              *ngIf="this.datas?.department?.isLineWiseAudit"
+            >
+              <label for="location" class="form-label fw-semibold">Line</label>
+              <select
+                type="text"
+                class="form-control"
+                id="location"
+                [ngModelOptions]="{ standalone: true }"
+                (change)="this.fetchAudits()"
+                [(ngModel)]="lineId"
+              >
+                <option value="" hidden>Select Line</option>
+                <option
+                  [value]="data?.id"
+                  *ngFor="let data of this.datas?.facility?.lines"
+                >
+                  {{ data?.name }}
+                </option>
+              </select>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="table table-bordered mt-3 custom-table">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Location</th>
+        <th *ngIf="this.datas?.department?.isLineWiseAudit">Line</th>
+        <th>Red Tag Score</th>
+        <th>Status</th>
+        <th>Auditor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of audits">
+        <td>{{ data?.id }}</td>
+        <td>
+          {{ data?.location?.name }}
+        </td>
+        <td *ngIf="this.datas?.department?.isLineWiseAudit">
+          {{ data?.line?.name }}
+        </td>
+        <td>{{ data?.netScore }} / 4</td>
+        <td>{{ data?.status }}</td>
+        <td>{{ data?.auditor }}</td>
+      </tr>
+
+      <!-- Total row -->
+      <tr>
+        <td
+          [colSpan]="this.datas?.department?.isLineWiseAudit ? 3 : 2"
+          class="text-center fw-bold"
+        >
+          TOTAL
+        </td>
+        <td colspan="9">{{ totalScore }}</td>
+      </tr>
+
+      <!-- Percentage row -->
+      <tr>
+        <td
+          [colSpan]="this.datas?.department?.isLineWiseAudit ? 3 : 2"
+          class="text-center fw-bold"
+        >
+          Red TAG PERCENTAGE
+        </td>
+        <td colspan="9">{{ percentage | number : "1.0-2" }}%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<app-view-user-mapped></app-view-user-mapped>

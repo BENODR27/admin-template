@@ -1,0 +1,36 @@
+<div class="d-flex justify-content-center align-items-center vh-70">
+  <form
+    [formGroup]="form"
+    class="p-4 border rounded shadow"
+    style="width: 300px"
+  >
+    <h4 class="text-center mb-4">Welcome</h4>
+
+    <div class="mb-3">
+      <label for="factory" class="form-label">Factory</label>
+      <select class="form-select" id="factory" formControlName="facility">
+        <option value="" hidden>Select Factory</option>
+        <option *ngFor="let facility of getFacilities()" [value]="facility">
+          {{ facility }}
+        </option>
+      </select>
+    </div>
+    <button
+      *ngIf="form.valid"
+      type="submit"
+      class="btn btn-primary w-100"
+      (click)="onSubmit('marker')"
+    >
+      Continue To Marker
+    </button>
+    <button
+      *ngIf="form.valid"
+      type="submit"
+      class="btn btn-primary w-100 mt-2"
+      (click)="onSubmit('spreading')"
+    >
+      Continue To Spreading
+    </button>
+    <br /><br />
+  </form>
+</div>

@@ -1,0 +1,159 @@
+<div>
+  <form [formGroup]="form">
+    <div class="row">
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="fromDate">From Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="fromDate"
+              formControlName="fromDate"
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="toDate">To Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="toDate"
+              formControlName="toDate"
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="factory">Factory</label>
+
+          <select
+            id="facility"
+            class="form-control"
+            formControlName="selectedFacilityCode"
+            (click)="onFacilityChange()"
+          >
+            <option value="" *ngIf="this.authService.hasPermission('fptadmin')">
+              All
+            </option>
+            <ng-container *ngFor="let facility of facilityCodes.sort()">
+              <option
+                [value]="facility"
+                *ngIf="this.authService.hasPermission(facility)"
+              >
+                {{ facility }}
+              </option>
+            </ng-container>
+          </select>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="workcenter">Workcenter</label>
+          <select
+            id="workcenter"
+            class="form-control"
+            formControlName="workcenter"
+          >
+            <option value="">All</option>
+
+            <option
+              [value]="workcenter"
+              *ngFor="let workcenter of selectedWorkcenters.sort()"
+            >
+              {{ workcenter }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select class="form-select" id="status" formControlName="status">
+            <option value="">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between w-100">
+      <button class="btn-custom" (click)="fetchchallengesList()">
+        <span style="display: inline-flex; align-items: center">
+          Filter
+          <span class="material-icons" style="margin-left: 3px"
+            >filter_alt</span
+          >
+        </span>
+      </button>
+
+      <button
+        class="btn-reset btn btn-secondary"
+        type="button"
+        (click)="this.form.reset()"
+      >
+        <span style="display: inline-flex; align-items: center"></span>
+        <span
+          class="material-icons"
+          style="vertical-align: middle; margin-right: 3px"
+          >restore</span
+        >
+        Reset
+      </button>
+    </div>
+
+    <!-- <button
+      class="btn-sm btn-outline-secondary"
+      type="button"
+      (click)="exportTable()"
+    >
+      <span class="material-icons">download</span>
+    </button> -->
+  </form>
+
+  @if(challengesList.length>0){
+  <div class="table-responsive" *ngIf="dataFetched">
+    <div class="table-scroll-container">
+      <table id="challengesTable" class="table table-bordered custom-table">
+        <thead>
+          <tr>
+            <th>EmpId</th>
+
+            <th>EmpName</th>
+            <th>Facility</th>
+            <th>Work Center</th>
+            <th>Category</th>
+            <th>Root Cause</th>
+            <th>Remark</th>
+            <th>Type of challenge</th>
+            <th>Solution</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of challengesList" class="print-container">
+            <td>{{ row?.empId }}</td>
+            <td>{{ row?.empName }}</td>
+            <td>{{ row.facility }}</td>
+            <td>{{ row.workCenter }}</td>
+            <td>{{ row.category }}</td>
+            <td>{{ row.rootCause }}</td>
+            <td>{{ row.problem }}</td>
+            <td>{{ row.type }}</td>
+            <td>{{ row.solution }}</td>
+            <td>{{ row.createdAt | date : "short" }}</td>
+            <td>{{ row.updatedAt | date : "short" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  }
+</div>

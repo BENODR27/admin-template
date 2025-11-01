@@ -1,0 +1,16 @@
+@media (max-width: 576px) {
+    .input-group input {
+      min-width: 80px; /* Adjust width as needed */
+      font-size: 14px; /* Adjust font size for better readability */
+    }
+  }
+  .custom-table thead th {
+    background-color: #000000 !important; /* Change this to any color you want */
+    color: white !important; /* White text for contrast */
+    font-weight: normal !important; /* Make header text normal (not bold) */
+  }
+  
+  .custom-table tbody td {
+    font-weight: normal !important; /* Ensure table body text is also normal */
+  }
+  

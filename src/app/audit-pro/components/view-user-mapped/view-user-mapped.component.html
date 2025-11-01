@@ -1,0 +1,20 @@
+<div class="flex justify-center overflow-x-auto mt-4">
+  <p-organization-chart
+    [value]="data"
+    selectionMode="multiple"
+    [(selection)]="selectedNodes"
+    [collapsible]="true"
+  >
+    <ng-template let-node pTemplate="person">
+      <div class="user-card m-3">
+        <img
+          [src]="node.data.profilePicture"
+          class="user-avatar"
+          alt="Profile"
+        />
+        <div class="user-name">{{ node.data.employeeName }}</div>
+        <div class="user-code">{{ node.data.employeeCode }}</div>
+      </div>
+    </ng-template>
+  </p-organization-chart>
+</div>

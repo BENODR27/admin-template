@@ -1,0 +1,357 @@
+<div class="container-fluid">
+  <form [formGroup]="form">
+    <div class="row">
+      <!-- <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="fromDate">From Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="fromDate"
+              formControlName="fromDate"
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="toDate">To Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="toDate"
+              formControlName="toDate"
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div> -->
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="factory">Factory</label>
+
+          <select
+            id="facility"
+            class="form-control"
+            formControlName="selectedFacilityCode"
+          >
+            <option value="">All</option>
+            <ng-container
+              *ngFor="
+                let facility of [
+                  'CF1',
+                  'CF2',
+                  'CF3',
+                  'CF6',
+                  'CF7',
+                  'CF8',
+                  'CF10',
+                  'CF11',
+                  'CF12',
+                  'CF12LOC',
+                  'CFAJLN',
+                  'CFBUS',
+                  'CFFAG',
+                  'CFJN',
+                  'CFJR',
+                  'CFJUD',
+                  'CFJV',
+                  'CFMOAB',
+                  'CFTAF',
+                  'CMC',
+                  'GIA1',
+                  'GIA2',
+                  'GIA3'
+                ]
+              "
+            >
+              <option [value]="facility">
+                {{ facility }}
+              </option>
+            </ng-container>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="factory">Department</label>
+
+          <select
+            id="facility"
+            class="form-control"
+            formControlName="selectedDepartment"
+          >
+            <!-- <option value="">All</option> -->
+            <option value="" hidden>Select Department</option>
+            <ng-container *ngFor="let item of departments.sort()">
+              <option [value]="item">
+                {{ item }}
+              </option>
+            </ng-container>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between w-100">
+      <button class="btn-custom" (click)="fetchnptsList()">
+        <span style="display: inline-flex; align-items: center">
+          Filter
+          <span class="material-icons" style="margin-left: 3px"
+            >filter_alt</span
+          >
+        </span>
+      </button>
+
+      <button
+        class="btn-reset btn btn-secondary"
+        type="button"
+        (click)="this.form.reset()"
+      >
+        <span style="display: inline-flex; align-items: center"></span>
+        <span
+          class="material-icons"
+          style="vertical-align: middle; margin-right: 3px"
+          >restore</span
+        >
+        Reset
+      </button>
+    </div>
+
+    <!-- <button
+        class="btn-sm btn-outline-secondary"
+        type="button"
+        (click)="exportTable()"
+      >
+        <span class="material-icons">download</span>
+      </button> -->
+  </form>
+
+  <div class="resolution-dashboard mt-4">
+    <div class="table-responsive" style="max-height: 400px; overflow: auto">
+      <table class="table table-bordered table-striped custom-table mt-3">
+        <thead class="thead-dark">
+          <tr>
+            <th rowspan="2" class="align-middle text-center">Department</th>
+            <th rowspan="2" class="align-middle text-center">Tickets</th>
+
+            <th
+              class="align-middle text-center"
+              *ngFor="let item of displayedFacilityCodes"
+            >
+              {{ item }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3" class="align-middle text-center">
+              {{ form.get("selectedDepartment")?.value ?? "Department Name" }}
+            </td>
+          </tr>
+          <tr>
+            <td>No.Pending tickets</td>
+            <ng-container *ngFor="let item of displayedFacilityCodes">
+              <td
+                style="
+                  background-color: rgb(240, 229, 192);
+                  color: rgb(0, 0, 0);
+                "
+              >
+                {{ facilityData?.datas[item]?.noOfPendingTickets?.count }}
+              </td>
+            </ng-container>
+          </tr>
+          <tr>
+            <td>Lost time(Live data)-MINS</td>
+            <ng-container *ngFor="let item of displayedFacilityCodes">
+              <td
+                style="
+                  background-color: rgb(238, 160, 108);
+                  color: rgb(0, 0, 0);
+                "
+              >
+                {{ facilityData?.datas[item]?.totalLostTime?.count }}
+              </td>
+            </ng-container>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    @if(nptsList.length>0){
+    <div class="table-responsive" *ngIf="dataFetched">
+      <div class="table-scroll-container">
+        <table id="nptssTable" class="table table-bordered custom-table">
+          <thead>
+            <tr>
+              <th>Actions</th>
+              <th>Facility</th>
+
+              <th>Reason</th>
+              <th>Remark</th>
+              <th>status</th>
+              <th>Validate/Closure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let row of nptsList; let i = index"
+              class="print-container"
+            >
+              <td>
+                <!-- Button trigger modal -->
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-bs-toggle="modal"
+                  [attr.data-bs-target]="'#modal-' + row.id"
+                >
+                  View More
+                </button>
+
+                <!-- Modal -->
+                <div
+                  class="modal fade"
+                  [id]="'modal-' + row.id"
+                  tabindex="-1"
+                  aria-labelledby="'modalLabel-' + row.id"
+                >
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h1
+                          class="modal-title fs-5"
+                          [id]="'modalLabel-' + row.id"
+                        >
+                          {{ row.reason }}
+                        </h1>
+                        <button
+                          type="button"
+                          class="btn-close"
+                          data-bs-dismiss="modal"
+                          aria-label="Close"
+                        ></button>
+                      </div>
+                      <div class="modal-body">
+                        <div class="card card-body">
+                          <ul class="list-group">
+                            <li class="list-group-item">
+                              <strong>Reported Employee Code:</strong>
+                              {{ row?.empCode }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Reported Employee Name:</strong>
+                              {{ row?.empName }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>No. of Workstations Impacted:</strong>
+                              {{ row.noOfWorkStationImpacted }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Mins Lost Per WorkStation:</strong>
+                              {{ row?.minsLostPerWorkStation }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Total Lost Minutes:</strong>
+                              {{ row?.totalLostMinute }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Facility:</strong> {{ row.facility }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Work Center:</strong> {{ row.workCenter }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Department:</strong> {{ row.department }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Style:</strong> {{ row.style }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Severity:</strong> {{ row.severity }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Type:</strong> {{ row.type }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Reason:</strong> {{ row.reason }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Comment:</strong> {{ row.comment }}
+                            </li>
+
+                            <li class="list-group-item">
+                              <strong>Remark:</strong> {{ row.remark || "N/A" }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Created At:</strong>
+                              {{ row.createdAt | date : "short" }}
+                            </li>
+                            <li class="list-group-item">
+                              <strong>Updated At:</strong>
+                              {{ row.updatedAt | date : "short" }}
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="modal-footer">
+                        <button
+                          type="button"
+                          class="btn btn-secondary"
+                          data-bs-dismiss="modal"
+                        >
+                          Close
+                        </button>
+                        <button type="button" class="btn btn-primary">
+                          Save changes
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                {{ row.facility }}
+              </td>
+              <td>{{ row.reason }}</td>
+              <td>
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter Remark"
+                    [(ngModel)]="row.remark"
+                  />
+                </div>
+              </td>
+              <td>
+                <select class="form-select" [(ngModel)]="row.status">
+                  <option value="Pending" hidden>Pending</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-success"
+                  (click)="onStatusChange(row)"
+                  [disabled]="
+                    row.status != 'Resolved' ||
+                    row.remark === '' ||
+                    row.remark === null
+                  "
+                >
+                  Submit
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    }
+  </div>
+</div>

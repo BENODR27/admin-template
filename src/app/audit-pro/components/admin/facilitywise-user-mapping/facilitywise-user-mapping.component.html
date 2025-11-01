@@ -1,0 +1,210 @@
+<div class="container-fluid p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <button
+        *ngIf="data?.length == 0"
+        id="openModalBtn"
+        type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#myModal"
+      >
+        + Add User
+      </button>
+    </div>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/admin/facility']" class="bclr">
+            Facility
+          </a>
+        </li>
+        <li class="breadcrumb-item">
+          <a
+            [routerLink]="['/audit-pro/admin/facility-department']"
+            class="bclr"
+          >
+            Department
+          </a>
+        </li>
+        <li class="breadcrumb-item active bclr" aria-current="page">
+          Department Users
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="myModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Add User</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <form [formGroup]="form" class="row g-3">
+            <div class="col-md-6">
+              <div class="input-group mb-3">
+                <input
+                  formControlName="employeeCode"
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter employee code"
+                />
+                <div class="input-group-text">
+                  <button
+                    type="button"
+                    class="form-input mt-0 p-2"
+                    (click)="fetchUser()"
+                  >
+                    FETCH
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Employee Name</label>
+              <input
+                formControlName="employeeName"
+                type="text"
+                class="form-control"
+                placeholder="Enter employee name"
+              />
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label fw-semibold">Profile Image</label>
+              <input
+                type="file"
+                class="form-control"
+                (change)="onImagesSelect($event)"
+                accept="image/*"
+              />
+              <div
+                class="d-flex flex-wrap gap-2 mt-2"
+                *ngIf="imagePreviews.length"
+              >
+                <img
+                  *ngFor="let preview of imagePreviews"
+                  [src]="preview"
+                  alt="Preview"
+                  class="border rounded"
+                  style="width: 60px; height: 60px; object-fit: cover"
+                />
+              </div>
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label fw-semibold">Report To</label>
+              <select formControlName="reportTo" class="form-select">
+                <option value="">Root User</option>
+                <option *ngFor="let u of users" [value]="u.id">
+                  {{ u.employeeCode }} - {{ u.employeeName }}
+                </option>
+              </select>
+            </div>
+
+            <!-- <div class="col-md-6">
+              <label class="form-label fw-semibold">Location</label>
+              <select formControlName="locationId" class="form-select">
+                <option value="">-- Select --</option>
+                <option value="1">LOC1</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Sub Location</label>
+              <select formControlName="subLocationId" class="form-select">
+                <option value="">-- Select --</option>
+                <option value="1">SLOC1</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Shift</label>
+              <select formControlName="shiftId" class="form-select">
+                <option value="">-- Select --</option>
+                <option value="1">Shift 1</option>
+              </select>
+            </div> -->
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            [disabled]="!this.form.valid"
+            type="button"
+            class="btn btn-primary"
+            data-bs-dismiss="modal"
+            (click)="isEditMode ? callupdateAPI() : callAPI()"
+          >
+            {{ isEditMode ? "Replace" : "Submit" }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Organization Chart -->
+  <div class="flex justify-center overflow-x-auto mt-4">
+    <p-organization-chart
+      [value]="data"
+      selectionMode="multiple"
+      [(selection)]="selectedNodes"
+      [collapsible]="true"
+    >
+      <ng-template let-node pTemplate="person">
+        <div class="user-card">
+          <img
+            [src]="node.data.profilePicture"
+            class="user-avatar"
+            alt="Profile"
+          />
+          <div class="user-name">{{ node.data.employeeName }}</div>
+          <div class="user-code">{{ node.data.employeeCode }}</div>
+
+          <button
+            type="button"
+            class="btn btn-primary mt-2"
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#myModal"
+            (click)="onAddUser(node)"
+          >
+            + Add User
+          </button>
+          <button
+            *ngIf="node?.children.length == 0"
+            class="btn btn-danger mt-2"
+            (click)="onDelete(node.data)"
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            class="btn btn-warning mt-2"
+            data-bs-toggle="modal"
+            data-bs-target="#myModal"
+            (click)="onEdit(node.data)"
+          >
+            Replace New
+          </button>
+        </div>
+      </ng-template>
+    </p-organization-chart>
+  </div>
+</div>

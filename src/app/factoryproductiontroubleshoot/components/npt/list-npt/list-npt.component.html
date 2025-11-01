@@ -1,0 +1,171 @@
+<div>
+  <form [formGroup]="form">
+    <div class="row">
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="fromDate">From Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="fromDate"
+              formControlName="fromDate"
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="toDate">To Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="toDate"
+              formControlName="toDate"
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="factory">Factory</label>
+
+          <select
+            id="facility"
+            class="form-control"
+            formControlName="selectedFacilityCode"
+            (click)="onFacilityChange()"
+          >
+            <option value="">All</option>
+            <ng-container *ngFor="let facility of facilityCodes.sort()">
+              <option [value]="facility">
+                {{ facility }}
+              </option>
+            </ng-container>
+          </select>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="workcenter">Workcenter</label>
+          <select
+            id="workcenter"
+            class="form-control"
+            formControlName="workcenter"
+          >
+            <option value="">All</option>
+
+            <option
+              [value]="workcenter"
+              *ngFor="let workcenter of selectedWorkcenters.sort()"
+            >
+              {{ workcenter }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select class="form-select" id="status" formControlName="status">
+            <option value="">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-end w-100">
+      <button
+        class="btn-sm m-2 p-1"
+        [routerLink]="['/fpt/npt/add']"
+        *ngIf="authService.hasPermission('NPT-ADD-PAGE')"
+      >
+        <span style="display: inline-flex; align-items: center">
+          Add
+          <span class="material-icons" style="margin-left: 3px">add</span>
+        </span>
+      </button>
+      <button class="btn-sm m-2 p-1" (click)="fetchnptsList()">
+        <span style="display: inline-flex; align-items: center">
+          Filter
+          <span class="material-icons" style="margin-left: 3px"
+            >filter_alt</span
+          >
+        </span>
+      </button>
+      <button class="btn-sm m-2 p-1" type="button" (click)="exportTable()">
+        <span style="display: inline-flex; align-items: center">
+          Download
+          <span class="material-icons" style="margin-left: 3px">download</span>
+        </span>
+      </button>
+      <button class="btn-sm m-2 p-1" type="button" (click)="this.form.reset()">
+        <span style="display: inline-flex; align-items: center">
+          Reset
+          <span class="material-icons" style="margin-left: 3px">restore</span>
+        </span>
+      </button>
+    </div>
+  </form>
+
+  @if(nptsList.length>0){
+  <div class="table-responsive" *ngIf="dataFetched">
+    <div class="table-scroll-container">
+      <table id="nptssTable" class="table table-bordered custom-table">
+        <thead>
+          <tr>
+            <th>Emp Code</th>
+            <th>Emp Name</th>
+            <th>Status</th>
+            <th>Facility</th>
+            <th>Department</th>
+            <th>Work Center</th>
+            <th>Line</th>
+            <th>Style</th>
+            <th>Product Category</th>
+            <th>Customer</th>
+            <th>Comment</th>
+            <th>Reason</th>
+            <th>Type</th>
+            <th>Severity</th>
+            <th>No. of Workstations Impacted</th>
+            <th>Mins Lost Per WorkStation</th>
+            <th>Total Lost Minute</th>
+            <th>Remark</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of nptsList" class="print-container">
+            <td>{{ row?.empCode }}</td>
+            <td>{{ row?.empName }}</td>
+            <td>{{ row.status }}</td>
+            <td>{{ row.facility }}</td>
+            <td>{{ row.department }}</td>
+            <td>{{ row.workCenter }}</td>
+            <td>{{ row.line }}</td>
+            <td>{{ row.style }}</td>
+            <td>{{ row.productCategory }}</td>
+            <td>{{ row.customer }}</td>
+            <td>{{ row.comment || "N/A" }}</td>
+            <td>{{ row.reason }}</td>
+            <td>{{ row.type }}</td>
+            <td>{{ row.severity }}</td>
+            <td>{{ row.noOfWorkStationImpacted }}</td>
+            <td>{{ row.minsLostPerWorkStation }}</td>
+            <td>{{ row.totalLostMinute }}</td>
+            <td>{{ row.remark || "N/A" }}</td>
+            <td>{{ row.createdAt | date : "short" }}</td>
+            <td>{{ row.updatedAt | date : "short" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  }
+</div>

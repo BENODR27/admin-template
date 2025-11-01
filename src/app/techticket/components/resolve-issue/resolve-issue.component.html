@@ -1,0 +1,183 @@
+<form [formGroup]="form">
+  <div class="row">
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="fromDate">From Date</label>
+        <div class="input-group">
+          <input
+            type="date"
+            id="fromDate"
+            formControlName="fromDate"
+            class="form-control"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="toDate">To Date</label>
+        <div class="input-group">
+          <input
+            type="date"
+            id="toDate"
+            formControlName="toDate"
+            class="form-control"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="factory">Factory</label>
+        <select
+          class="form-select"
+          id="facilityCode"
+          formControlName="selectedFacility"
+        >
+          <option value="">All</option>
+
+          <option
+            *ngFor="let facility of facilities | keyvalue"
+            [value]="facility?.key"
+          >
+            {{ facility?.key }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="tickettype">Ticket Type</label>
+        <select
+          id="tickettype"
+          class="form-control"
+          formControlName="tickettype"
+        >
+          <option value="">All</option>
+          <option value="Application">Application</option>
+          <option value="Dashboard">Dashboard</option>
+          <option value="Trendz">Trendz</option>
+          <option value="Hardware">Hardware</option>
+          <option value="Network">Network</option>
+          <option value="Process">Process</option>
+          <option value="People">People</option>
+          <option value="Server">Server</option>
+          <option value="RFID Tunnel">RFID Tunnel</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="ticketStatus">Ticket Status</label>
+        <select
+          id="ticketStatus"
+          class="form-control"
+          formControlName="ticketStatus"
+        >
+          <option value="">All</option>
+          <option value="New Ticket">New Ticket</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+          <option value="On Hold">On Hold</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select
+          id="category"
+          class="form-control"
+          [(ngModel)]="category"
+          [ngModelOptions]="{ standalone: true }"
+        >
+          <option value="created">Created Tickets</option>
+          <option
+            value="assigned"
+            *ngIf="this.authService.hasPermission('TT-RESOLVE')"
+          >
+            Assigned Tickets
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+</form>
+<!-- Button Row -->
+<div class="row">
+  <div class="col-md-12">
+    <div class="d-flex justify-content-between">
+      <button
+        class="btn btn-primary"
+        type="filter"
+        (click)="fetchTTMasterDatas()"
+      >
+        <span
+          class="material-icons"
+          style="vertical-align: middle; margin-left: 4px"
+          >search</span
+        >
+        Search
+      </button>
+      <button
+        class="btn btn-primary"
+        type="submit"
+        [routerLink]="['/tt/report/issue']"
+      >
+        <span
+          class="material-icons"
+          style="vertical-align: middle; margin-right: 4px"
+          >add</span
+        >
+        Add New
+      </button>
+    </div>
+  </div>
+</div>
+<div class="table-responsive">
+  <div class="table-scroll-container">
+    <table id="challengesTable" class="table table-bordered custom-table">
+      <thead>
+        <tr>
+          <th *ngIf="this.authService.hasPermission('TT-RESOLVE')">Action</th>
+          <th>Date</th>
+          <th>Ticket ID</th>
+          <!-- <th>Assigned To</th> -->
+          <th>Facility</th>
+          <th>Ticket Type</th>
+          <th>Process</th>
+          <th>Issue</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let report of masterdatas">
+          <td *ngIf="this.authService.hasPermission('TT-RESOLVE')">
+            <button
+              class="btn btn-primary"
+              type="submit"
+              [routerLink]="['/tt/admin/resolve', report?.id]"
+            >
+              <span
+                class="material-icons"
+                style="vertical-align: middle"
+              ></span>
+              view
+            </button>
+          </td>
+          <td>{{ report.createdAt | date : "dd/MM/yyyy" }}</td>
+          <td>{{ report.id }}</td>
+          <!-- <td>{{ report.assignedDepartment }}</td> -->
+          <td>{{ report.facility }}</td>
+          <td>{{ report.ticketType }}</td>
+          <td>{{ report.process }}</td>
+          <td>{{ report.issue }}</td>
+            <td [ngClass]="{'text-success': report.status === 'Resolved', 'text-warning': report.status === 'In Progress', 'text-primary': report.status === 'New Ticket', 'text-danger': report.status === 'On Hold'}" style="font-weight: bold;">
+            {{ report.status }}
+            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

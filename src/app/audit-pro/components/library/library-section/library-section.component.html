@@ -1,0 +1,231 @@
+<div>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <button
+      class="btn btn-primary btn-sm px-3"
+      data-bs-toggle="modal"
+      data-bs-target="#createTeamModal"
+      (click)="isEditMode = false; form.reset()"
+    >
+      + Add Section
+    </button>
+
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/library/category']" class="bclr">
+            Library Category
+          </a>
+        </li>
+        <li class="breadcrumb-item active bclrcu">Section</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Modal for adding/editing -->
+  <div
+    class="modal fade"
+    id="createTeamModal"
+    tabindex="-1"
+    aria-labelledby="createTeamModalLabel"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="createTeamModalLabel">
+            {{ isEditMode ? "Edit Section" : "Add Section" }}
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="form">
+            <div class="mb-3">
+              <label for="title" class="form-label fw-semibold">Title:</label>
+              <input
+                id="title"
+                formControlName="title"
+                type="text"
+                class="form-control"
+                placeholder="Enter title"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label fw-semibold"
+                >Description:</label
+              >
+              <textarea
+                id="description"
+                formControlName="description"
+                class="form-control"
+                placeholder="Enter description"
+              ></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="mediaType" class="form-label fw-semibold"
+                >Media Type:</label
+              >
+              <select
+                id="mediaType"
+                formControlName="mediaType"
+                class="form-select"
+              >
+                <!-- <option value="video">Video</option>
+                <option value="image">Image</option>
+                <option value="ppt">PPT</option> -->
+                <option value="link">Link</option>
+                <!-- <option value="pdf">PDF</option> -->
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="link" class="form-label fw-semibold">Link:</label>
+              <textarea
+                id="link"
+                formControlName="url"
+                class="form-control"
+                placeholder="Enter link"
+              ></textarea>
+            </div>
+            <!-- <div class="mb-3">
+              <label for="file" class="form-label fw-semibold"
+                >Upload File:</label
+              >
+
+              <input id="file" type="file" class="form-control" />
+            </div> -->
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            class="btn btn-success"
+            (click)="onSubmit()"
+            [disabled]="!form.valid"
+            data-bs-dismiss="modal"
+          >
+            {{ isEditMode ? "Update" : "Submit" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive mt-3">
+    <table class="table table-bordered table-hover align-middle custom-table">
+      <thead class="table-light">
+        <tr>
+          <th style="width: 60px">ID</th>
+          <th>Section Title</th>
+          <th>Description</th>
+          <th style="width: 200px">Media Preview</th>
+          <th style="width: 100px">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of datas">
+          <td>{{ data?.id }}</td>
+          <td>{{ data?.title }}</td>
+          <td>{{ data?.description }}</td>
+
+          <!-- Media Column -->
+          <td>
+            <ng-container [ngSwitch]="data?.mediaType">
+              <!-- Image -->
+              <div *ngSwitchCase="'image'" class="media-preview">
+                <img
+                  [src]="data?.url"
+                  alt="Image"
+                  class="img-thumbnail"
+                  style="width: 80px; height: 80px; object-fit: cover"
+                />
+              </div>
+
+              <!-- Video -->
+              <div *ngSwitchCase="'video'" class="media-preview">
+                <video
+                  [src]="data?.url"
+                  width="120"
+                  height="80"
+                  controls
+                  preload="metadata"
+                  class="rounded border"
+                ></video>
+              </div>
+
+              <!-- PDF -->
+              <div *ngSwitchCase="'pdf'" class="media-preview">
+                <a
+                  [href]="data?.url"
+                  target="_blank"
+                  class="btn btn-sm btn-outline-primary"
+                >
+                  📄 View PDF
+                </a>
+              </div>
+
+              <!-- PPT -->
+              <div *ngSwitchCase="'ppt'" class="media-preview">
+                <a
+                  [href]="data?.url"
+                  target="_blank"
+                  class="btn btn-sm btn-outline-warning"
+                >
+                  📊 View PPT
+                </a>
+              </div>
+
+              <!-- Link -->
+              <div *ngSwitchCase="'link'" class="media-preview">
+                <a
+                  [href]="data?.url"
+                  target="_blank"
+                  class="text-decoration-none text-primary"
+                >
+                  🔗 Open Link
+                </a>
+              </div>
+
+              <!-- Default (no file) -->
+              <div *ngSwitchDefault class="text-muted small fst-italic">
+                No media available
+              </div>
+            </ng-container>
+          </td>
+
+          <td>
+            <button
+              type="button"
+              class=" m-2 btn btn-primary"
+              (click)="onEdit(data)"
+              data-bs-toggle="modal"
+              data-bs-target="#createTeamModal"
+            >
+              ✎ Edit
+            </button>
+            <button
+              type="button"
+              class="m-2 btn btn-danger"
+              (click)="onDelete(data)"
+            
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

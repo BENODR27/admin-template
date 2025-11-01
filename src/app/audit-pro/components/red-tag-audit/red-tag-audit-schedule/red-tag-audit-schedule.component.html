@@ -1,0 +1,248 @@
+<form [formGroup]="this.form">
+  <div class="row mb-3">
+    <div class="col-6">
+      <label for="facilityId" class="form-label">Facility:</label>
+      <select
+        id="facilityId"
+        formControlName="facilityId"
+        class="form-control"
+        (change)="this.fetchDatas('departments')"
+      >
+        <option value="" hidden>Select Facility</option>
+        <option *ngFor="let facility of facilities" [value]="facility?.id">
+          {{ facility?.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-6">
+      <label for="departmentId" class="form-label">Department:</label>
+      <select
+        id="departmentId"
+        formControlName="departmentId"
+        class="form-control"
+        (change)="this.fetchDatas('schedules')"
+      >
+        <option value="" hidden>Select Department</option>
+        <option *ngFor="let dept of departments" [value]="dept?.id">
+          {{ dept?.name }}
+        </option>
+      </select>
+    </div>
+  </div>
+</form>
+
+<div
+  class="rec-btn"
+  data-bs-toggle="modal"
+  data-bs-target="#createTeamModal"
+  (click)="isEditMode = false"
+>
+  <span class="material-icons refresh-btn">add</span>
+</div>
+
+<div>
+  <div class="d-flex justify-content-between">
+    <div>
+      <button class="btn-sm p-2" (click)="this.fetchDatas('schedules')">
+        Filter
+      </button>
+      <button
+        class="btn-sm p-2"
+        [routerLink]="['/audit-pro/admin/question-group']"
+      >
+        Question Groups
+      </button>
+    </div>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/welcome']" class="bclr">Home</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a class="bclr bclrcu">Red Tag Audit Schedule </a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Modal for creating/editing task type -->
+  <div
+    class="modal fade"
+    id="createTeamModal"
+    tabindex="-1"
+    aria-labelledby="createTeamModalLabel"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="createTeamModalLabel">
+            {{
+              isEditMode
+                ? "Edit Red Tag Audit Schedule "
+                : "Add Red Tag Audit Schedule "
+            }}
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="form">
+            <!-- Red Tag Audit Title -->
+            <div class="mb-3">
+              <label for="title" class="form-label">Red Tag Audit Title:</label>
+              <input
+                id="title"
+                type="text"
+                class="form-control"
+                [placeholder]="['Eg:CF2-SEWING-AUDIT-9/20/2025	']"
+                formControlName="title"
+              />
+            </div>
+
+            <!-- Facility (Dropdown) -->
+            <div class="mb-3">
+              <label for="facilityId" class="form-label">Facility:</label>
+              <select
+                id="facilityId"
+                class="form-control"
+                formControlName="facilityId"
+              >
+                <option value="" hidden>Select Facility</option>
+                <option
+                  *ngFor="let facility of facilities"
+                  [value]="facility?.id"
+                >
+                  {{ facility?.name }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Department (Dropdown) -->
+            <div class="mb-3">
+              <label for="departmentId" class="form-label">Department:</label>
+              <select
+                id="departmentId"
+                class="form-control"
+                formControlName="departmentId"
+              >
+                <option value="" hidden>Select Department</option>
+                <option *ngFor="let dept of departments" [value]="dept?.id">
+                  {{ dept?.name }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Scheduled Date -->
+            <div class="mb-3">
+              <label for="scheduledDate" class="form-label"
+                >Scheduled Date:</label
+              >
+              <input
+                id="scheduledDate"
+                type="date"
+                class="form-control"
+                formControlName="scheduledDate"
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            class="btn btn-success"
+            (click)="onSubmit()"
+            data-bs-dismiss="modal"
+            *ngIf="form.valid"
+          >
+            {{ isEditMode ? "Update" : "Submit" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table to display task types -->
+  <table class="table table-bordered mt-3 custom-table">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Red Tag Audit title</th>
+        <!-- <th>Facility</th>
+        <th>Department</th> -->
+        <th>Scheduled Date</th>
+        <th>Audits</th>
+        <th>Result</th>
+        <!-- <th>Findings</th>
+        <th>Corrective Actions</th> -->
+        <th>Status</th>
+        <th>scheduledBy</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of datas">
+        <td>{{ data?.id }}</td>
+        <td>{{ data?.title }}</td>
+        <!-- <td>{{ data?.facilityId }}</td>
+        <td>{{ data?.departmentId }}</td> -->
+        <td>{{ data?.scheduledDate | date }}</td>
+        <td>
+          <button
+            class="btn-sm p-2"
+            (click)="this.localStorage.setItem('AURedTagScheduleID', data?.id)"
+            [routerLink]="['/audit-pro/red-tag/audit']"
+          >
+            View
+          </button>
+        </td>
+        <td>
+          <button
+            class="btn-sm p-2"
+            [routerLink]="['/audit-pro/red-tag/summary-report']"
+          >
+            Report
+          </button>
+        </td>
+        <!-- <td>true</td>
+        <td>true</td> -->
+        <td>{{ data?.status }}</td>
+        <td>{{ data?.scheduledBy }}</td>
+        <td>
+          <div class="d-flex justify-content-start">
+            --
+            <!-- <button
+              type="button"
+              class="btn-sm p-2 m-1"
+              [routerLink]="['/audit-pro/red-tag/audit']"
+              [disabled]="data?.status != 'Not Started'"
+            >
+              Delete
+            </button>
+            <button
+              type="button"
+              class="btn-sm p-2 m-1"
+              data-bs-toggle="modal"
+              data-bs-target="#createTeamModal"
+              [disabled]="data?.status != 'Not Started'"
+              (click)="onEdit(data)"
+            >
+              Edit
+            </button> -->
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

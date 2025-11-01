@@ -1,0 +1,73 @@
+<div class="container-fluid">
+  <form [formGroup]="form">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="name" class="form-label">Name:</label>
+        <input
+          id="name"
+          formControlName="name"
+          type="text"
+          class="form-control"
+          placeholder="Enter task name"
+        />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="topicId" class="form-label">Topic:</label>
+        <select class="form-select" id="topicId" formControlName="topicId">
+          <option value="">Select Topic</option>
+          <option *ngFor="let topic of topics" [value]="topic.id">
+            {{ topic.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="taskTypeId" class="form-label">Task Type:</label>
+        <select
+          class="form-select"
+          id="taskTypeId"
+          formControlName="taskTypeId"
+        >
+          <option value="">Select Task Type</option>
+          <option *ngFor="let tasktype of tasktypes" [value]="tasktype.id">
+            {{ tasktype.name }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="description" class="form-label">Description:</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          class="form-control"
+          maxlength="255"
+          rows="6"
+          placeholder="Enter task description"
+        ></textarea>
+        <small
+          [class.text-muted]="form.get('description')?.value?.length < 255"
+          [class.text-danger]="form.get('description')?.value?.length == 255"
+        >
+          {{ form.get("description")?.value?.length || 0 }}/255 characters
+        </small>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="btn btn-success"
+      (click)="onSubmit('save')"
+      *ngIf="!form.invalid"
+    >
+      Save
+    </button>
+    <button
+      type="button"
+      class="btn btn-success"
+      (click)="onSubmit('more')"
+      *ngIf="!form.invalid"
+    >
+      Save & Add-More
+    </button>
+  </form>
+</div>

@@ -1,0 +1,52 @@
+<div class="chat-wrapper">
+  <div class="chat-container">
+    <!-- Chat Messages -->
+    <div class="messages" #scrollContainer>
+      <div
+        *ngFor="let msg of messages"
+        [ngClass]="{
+          'user-msg': msg.sender === 'user',
+          'bot-msg': msg.sender === 'bot'
+        }"
+        class="message"
+      >
+        <span class="message-text">{{ msg.text }}</span>
+        <button class="copy-btn" (click)="copyMessage(msg.text)" title="Copy">
+          <span
+            *ngIf="msg.sender === 'bot'"
+            class="material-icons"
+            style="margin-left: 3px; cursor: pointer"
+            (click)="copyMessage(msg.text)"
+            title="Copy"
+          >
+            content_copy
+          </span>
+        </button>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div *ngIf="loading" class="bot-msg typing-indicator">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Input Box -->
+    <div class="input-box">
+      <select [(ngModel)]="modelName">
+        <option value="gemma3:latest">Gemini</option>
+        <option value="qwen2:0.5b">Gwen 2.0</option>
+        <option value="qwen3:latest">Gwen 3.0</option>
+      </select>
+      <textarea
+        type="text"
+        [(ngModel)]="inputText"
+        (keydown.enter)="sendMessage()"
+        placeholder="Type a message"
+      ></textarea>
+      <!-- <button (click)="startListening()" title="Speak">🎤</button> -->
+      <button (click)="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>

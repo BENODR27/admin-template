@@ -1,0 +1,84 @@
+<!-- Mobile Menu Button (Fixed in Top Left) -->
+<div class="mobile-menu d-md-none">
+  <button
+    class="btn btn-primary menu-btn"
+    type="button"
+    (click)="toggleMobileSidebar()"
+  >
+    <i class="bi bi-list"></i>
+    <!-- Bootstrap hamburger icon -->
+  </button>
+</div>
+
+<!-- Mobile Dropdown Sidebar -->
+<div *ngIf="isMobileSidebarOpen" class="dropdown-menu show mobile-sidebar">
+  <!-- Main Navigation Section -->
+  <div class="sidebar-items">
+    <a
+      [routerLink]="['/admin/welcome']"
+      class="dropdown-item"
+      (click)="isMobileSidebarOpen = false"
+      >Home</a
+    >
+    <a
+      [routerLink]="['/admin/applications']"
+      class="dropdown-item"
+      (click)="isMobileSidebarOpen = false"
+      >Applications</a
+    >
+    <!-- <a class="dropdown-item">Reports</a>
+    <a class="dropdown-item">Dashboards</a> -->
+  </div>
+
+  <hr class="dropdown-divider" />
+  <!-- Divider between sections -->
+
+  <!-- Sidebar Items Section -->
+  <div class="sidebar-items">
+    <ng-container *ngFor="let item of navbarItems">
+      <a
+        href="{{ item.link }}"
+        *ngIf="authService.hasPermission(item.permission)"
+      >
+        <i class="bi" [ngClass]="item.icon"></i>
+        <span>&nbsp; {{ item.label }}</span>
+      </a>
+    </ng-container>
+    <a class="nav-link" (click)="logout()">
+      <i class="bi bi-box-arrow-left"></i>
+      <span>&nbsp; Sign Out </span>
+    </a>
+  </div>
+</div>
+
+<!-- Desktop Sidebar (Visible on Larger Screens) -->
+<div class="sidebar d-none d-md-flex pt-1" [ngClass]="{ expanded: isExpanded }">
+  <div class="sidebar-items">
+    <ng-container *ngFor="let item of navbarItems">
+      <a
+        href="{{ item.link }}"
+        matTooltip="{{ item.label }}"
+        *ngIf="authService.hasPermission(item.permission)"
+        [matTooltipDisabled]="isExpanded"
+      >
+        <i class="bi" [ngClass]="item.icon"></i>
+        <span class="sidebarmoblabel" [hidden]="!isExpanded"
+          >&nbsp; {{ item.label }}</span
+        >
+      </a>
+    </ng-container>
+    <!-- <a class="nav-link" matTooltip="Settings">
+      <i class="bi bi-gear"></i>
+      <span class="sidebarmoblabel" [hidden]="!isExpanded"
+        >&nbsp; Settings
+      </span>
+    </a> -->
+
+    <a class="nav-link" (click)="logout()" matTooltip="Sign Out">
+      <i class="bi bi-box-arrow-left"></i>
+      <span class="sidebarmoblabel" [hidden]="!isExpanded"
+        >&nbsp; Sign Out
+      </span>
+    </a>
+  </div>
+</div>

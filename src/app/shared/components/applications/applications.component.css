@@ -1,0 +1,42 @@
+.container {
+    max-width: 90%;
+    margin: auto;
+  }
+
+
+
+  .card {
+    transition: box-shadow 0.2s;
+  }
+
+
+
+  .bi {
+    font-size: xx-large;
+  }
+
+  /* Responsive Styles */
+  @media (max-width: 768px) {
+    .container {
+      width: 100%;
+    }
+
+    .card {
+      padding: 10px;
+    }
+
+    .icon {
+      font-size: 1.5rem;
+    }
+
+    h6 {
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .col-sm-6 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }

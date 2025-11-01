@@ -1,0 +1,82 @@
+/* Center the text inside the span */
+#status {
+    display: inline-block;
+    text-align: center;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  a{
+    color: black;
+  }
+  
+  /* Add classes for different status background colors */
+  .status-Resolved {
+    background-color: #28a745; /* Green */
+    color: white;
+  }
+  
+  .status-On .Hold {
+    background-color: #dc3545; /* Red */
+    color: white;
+  }
+  
+  .status-In .Progress {
+    background-color: #ffc107; /* Yellow */
+    color: black;
+  }
+  .status-New .Ticket {
+    background-color: #3664e3; /* Yellow */
+    color: black;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 20px;
+  }
+  
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 15px;
+    width: 15px;
+    left: 4px;
+    bottom: 2.5px;
+    background-color: white;
+    transition: .4s;
+  }
+  
+  input:checked + .slider {
+    background-color: #2196F3;
+  }
+  
+  input:checked + .slider:before {
+    transform: translateX(26px);
+  }
+  
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 20px;
+  }
+  
+  .slider.round:before {
+    border-radius: 50%;
+  }

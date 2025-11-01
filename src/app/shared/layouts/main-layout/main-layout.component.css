@@ -1,0 +1,459 @@
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 5%;
+    min-width: 60px;
+    max-width: 250px;
+    height: 100vh;
+    background-color: #343a40;
+    color: white;
+    transition: width 0.3s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sidebar:hover {
+    width: 15%;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    padding: 10px;
+    display: block;
+    text-align: center;
+    width: 100%;
+}
+
+.sidebar a:hover {
+    background: #495057;
+}
+
+/* Header */
+.header {
+    width: 100%;
+    height: 60px;
+    background: #007bff;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.header .menu-icon {
+    cursor: pointer;
+    font-size: 24px;
+}
+
+/* Second Navbar */
+.second-nav {
+    margin-left: 5%;
+    background: #f8f9fa;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.main-content {
+    margin-left: 5%;
+    padding: 20px;
+    width: 95%;
+    transition: margin-left 0.3s;
+}
+
+/* Weather Animation Container: full page */
+.weather-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+    background: transparent;
+}
+
+/* Clouds */
+.cloud {
+    position: absolute;
+    top: 20px;
+    width: 120px;
+    height: 60px;
+    background: #fff;
+    border-radius: 60px;
+    box-shadow: 60px 0px 0 0 #fff, 30px 10px 0 0 #fff, 90px 20px 0 0 #fff;
+    opacity: 0.8;
+    animation: cloud-move 40s linear infinite;
+}
+
+.cloud-1 {
+    left: -150px;
+    animation-duration: 50s;
+    top: 30px;
+    opacity: 0.7;
+}
+.cloud-2 {
+    left: 20vw;
+    animation-duration: 60s;
+    top: 10px;
+    opacity: 0.8;
+}
+.cloud-3 {
+    left: 60vw;
+    animation-duration: 70s;
+    top: 40px;
+    opacity: 0.6;
+}
+.cloud-4 {
+    left: 90vw;
+    animation-duration: 70s;
+    top: 40px;
+    opacity: 0.6;
+}
+@keyframes cloud-move {
+    0% { left: -200px; }
+    100% { left: 110vw; }
+}
+
+/* Rain: full height */
+.rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1001;
+}
+
+/* Raindrop: falls from top to bottom */
+.raindrop {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 22px;
+    background: linear-gradient(to bottom, #aeeaff 0%, #2196f3 100%);
+    opacity: 0.6;
+    border-radius: 1px;
+    animation: rain-fall-full 1.2s linear infinite;
+}
+
+@keyframes rain-fall-full {
+    0% { transform: translateY(-30px); opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(98vh); opacity: 0; }
+}
+
+/* Splash effect at the bottom */
+.splash {
+    position: absolute;
+    bottom: 2vh;
+    width: 12px;
+    height: 4px;
+    background: radial-gradient(ellipse at center, #aeeaff 60%, transparent 100%);
+    opacity: 0.7;
+    border-radius: 50%;
+    transform: scaleX(0.5) scaleY(0.7);
+    pointer-events: none;
+    animation: splash-anim 1.2s linear infinite;
+    /* Splash appears at the same horizontal position as the raindrop */
+}
+
+@keyframes splash-anim {
+    0%, 80% { opacity: 0; transform: scaleX(0.5) scaleY(0.7); }
+    90% { opacity: 0.7; transform: scaleX(1) scaleY(1); }
+    100% { opacity: 0; transform: scaleX(1.2) scaleY(0.5); }
+}
+
+/* Thunder flash overlay */
+.thunder-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255,255,255,0.85);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1100;
+    transition: opacity 0.1s;
+}
+
+.thunder-flash.active {
+    opacity: 1;
+    transition: opacity 0.08s;
+}
+
+/* Sun styles */
+.sun {
+    position: absolute;
+    top: 40px;
+    /* left is set dynamically via ngStyle */
+    width: 90px;
+    height: 90px;
+    margin-left: -45px;
+    background: radial-gradient(circle at 60% 40%, #fffde4 0%, #ffe066 60%, #ffd700 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px 10px #ffe06677, 0 0 40px 20px #ffd70022;
+    z-index: 1002;
+    opacity: 0.2;
+    animation: sun-rise 2s ease;
+    transition: left 1s cubic-bezier(.4,2,.6,1);
+}
+
+@keyframes sun-rise {
+    0% { transform: translateY(60px) scale(0.7); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Penguin Assistant and Help Board */
+.penguin-assistant {
+    position: fixed;
+    left: 24px;
+    bottom: 18px;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateY(60px);
+}
+.penguin-assistant.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.penguin {
+    width: 64px;
+    height: 64px;
+    background: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f427.png') no-repeat center/contain;
+    /* fallback: simple penguin emoji */
+    /* font-size: 56px; line-height: 64px; text-align: center; */
+}
+
+/* Dog Assistant and Help Board */
+.dog-assistant {
+    position: fixed;
+    left: 24px;
+    bottom: 18px;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateY(60px);
+}
+.dog-assistant.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.dog {
+    width: 64px;
+    height: 64px;
+    background: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f415.png') no-repeat center/contain;
+    /* fallback: simple dog emoji */
+    /* font-size: 56px; line-height: 64px; text-align: center; */
+}
+
+.dog-board {
+    margin-left: 12px;
+    background: #fffbe0;
+    color: #333;
+    border: 2px solid #ffe066;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 1.1em;
+    box-shadow: 0 2px 12px #0002;
+    position: relative;
+    min-width: 160px;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    animation: dog-board-pop 0.6s;
+}
+.dog-board::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    bottom: 16px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 18px solid #fffbe0;
+    filter: drop-shadow(-2px 0 0 #ffe066);
+}
+.dog-board-action {
+    margin-left: 8px;
+    font-weight: bold;
+    color: #ff9800;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 1.05em;
+}
+
+@keyframes dog-board-pop {
+    0% { transform: scale(0.7) translateY(20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Man Assistant and Help Board */
+.man-assistant {
+    position: fixed;
+    bottom: 18px;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s, transform 0.5s, left 0.7s cubic-bezier(.4,2,.6,1);
+    transform: translateY(60px);
+    left: 24px;
+}
+.man-assistant.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+.man-assistant .man-figure {
+    width: 64px;
+    height: 90px;
+    position: relative;
+    background: none;
+    /* Use emoji as fallback for a man: 🧑 */
+    font-size: 64px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.man-figure::before {
+    content: "🧑";
+    font-size: 64px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 64px;
+    z-index: 1;
+}
+.man-assistant .man-figure.wave::after {
+    content: "👋";
+    position: absolute;
+    left: 44px;
+    bottom: 40px;
+    font-size: 32px;
+    animation: man-wave 1s infinite alternate;
+    z-index: 2;
+}
+.man-assistant .man-figure.point::after {
+    content: "👉";
+    position: absolute;
+    left: 44px;
+    bottom: 36px;
+    font-size: 32px;
+    animation: man-point 0.7s infinite alternate;
+    z-index: 2;
+}
+.man-assistant .man-figure.idle::after {
+    content: "";
+}
+@keyframes man-wave {
+    0% { transform: rotate(-10deg);}
+    100% { transform: rotate(20deg);}
+}
+@keyframes man-point {
+    0% { transform: translateX(0);}
+    100% { transform: translateX(8px);}
+}
+
+/* Jerry Assistant and Help Board */
+.jerry-assistant {
+    position: fixed;
+    bottom: 18px;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s, transform 0.5s, left 0.7s cubic-bezier(.4,2,.6,1);
+    transform: translateY(60px);
+    left: 24px;
+}
+.jerry-assistant.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+.jerry-figure {
+    width: 64px;
+    height: 90px;
+    position: relative;
+    background: url('https://upload.wikimedia.org/wikipedia/en/2/2f/Jerry_Mouse.png') no-repeat center/contain;
+    background-size: contain;
+    /* fallback: simple mouse emoji */
+    /* font-size: 64px; display: flex; align-items: flex-end; justify-content: center; */
+}
+.jerry-figure.wave::after {
+    content: "👋";
+    position: absolute;
+    left: 44px;
+    bottom: 40px;
+    font-size: 32px;
+    animation: jerry-wave 1s infinite alternate;
+    z-index: 2;
+}
+.jerry-figure.point::after {
+    content: "👉";
+    position: absolute;
+    left: 44px;
+    bottom: 36px;
+    font-size: 32px;
+    animation: jerry-point 0.7s infinite alternate;
+    z-index: 2;
+}
+.jerry-figure.idle::after {
+    content: "";
+}
+@keyframes jerry-wave {
+    0% { transform: rotate(-10deg);}
+    100% { transform: rotate(20deg);}
+}
+@keyframes jerry-point {
+    0% { transform: translateX(0);}
+    100% { transform: translateX(8px);}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 15%;
+    }
+
+    .main-content {
+        margin-left: 15%;
+        width: 85%;
+    }
+
+    .sidebar:hover {
+        width: 30%;
+    }
+}

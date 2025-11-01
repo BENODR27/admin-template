@@ -1,0 +1,229 @@
+<div
+  class="rec-btn"
+  [routerLink]="['/audit-pro/6s/auditing-page']"
+  *ngIf="this.datas?.status != 'Completed'"
+>
+  START AUDIT
+</div>
+
+<div>
+  <div class="d-flex justify-content-end mb-2">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/6s/audit-schedule']" class="bclr"
+            >Audit Schedule</a
+          >
+        </li>
+        <li class="breadcrumb-item">
+          <a class="bclr bclrcu">Audit </a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="row animate__animated animate__fadeInUp animate__faster g-3">
+    <div class="col-12">
+      <div class="shadow-sm border-0 rounded-4 hover-card">
+        <div class="card-body">
+          <form class="row g-3">
+            <div class="col-md-4">
+              <label for="title" class="form-label fw-semibold"
+                >Schedule Title</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                [value]="this.datas?.title"
+                readonly
+              />
+            </div>
+            <!-- Facility -->
+            <div class="col-md-4">
+              <label for="facility" class="form-label fw-semibold"
+                >Facility</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="facility"
+                [value]="this.datas?.facility?.name"
+                readonly
+              />
+            </div>
+            <!-- Department -->
+            <div class="col-md-4">
+              <label for="department" class="form-label fw-semibold"
+                >Department</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="department"
+                [value]="this.datas?.department?.name"
+                readonly
+              />
+            </div>
+            <div
+              class="col-md-3"
+              *ngIf="this.datas?.department?.isLineWiseAudit"
+            >
+              <label for="location" class="form-label fw-semibold">Line</label>
+              <select
+                type="text"
+                class="form-control"
+                id="location"
+                [ngModelOptions]="{ standalone: true }"
+                (change)="this.fetchAudits()"
+                [(ngModel)]="lineId"
+              >
+                <option value="" hidden>Select Line</option>
+                <option
+                  [value]="data?.id"
+                  *ngFor="let data of this.datas?.facility?.lines"
+                >
+                  {{ data?.name }}
+                </option>
+              </select>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-2 d-flex justify-content-between">
+    <button
+      *ngIf="this.datas?.department?.isLineWiseAudit"
+      class="btn-sm p-2"
+      [routerLink]="['/audit-pro/6s/linewise/summary-report']"
+    >
+      Lines Summary Report
+    </button>
+    <button class="btn-sm p-2" [routerLink]="['/audit-pro/6s/summary-report']">
+      Summary Report
+    </button>
+    <button
+      class="btn-sm p-2"
+      (click)="this.closeSchedule()"
+    >
+      Close Schedule
+    </button>
+  </div>
+  <!-- Table to display task types -->
+  <table class="table table-bordered mt-3 custom-table">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Location</th>
+        <th *ngIf="this.datas?.department?.isLineWiseAudit">Line</th>
+
+        <th>6S Score</th>
+        <th>Safety</th>
+        <th>Sort</th>
+        <th>SetInOrder</th>
+        <th>Shine</th>
+        <th>Standardize</th>
+        <th>Sustain</th>
+        <th>View</th>
+        <th>Status</th>
+        <th>Auditor</th>
+        <!-- <th>Action</th> -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of this?.audits">
+        <td>{{ data?.id }}</td>
+        <td>
+          {{ data?.location?.name }}
+        </td>
+        <td *ngIf="this.datas?.department?.isLineWiseAudit">
+          {{ data?.line?.name }}
+        </td>
+        <td
+          [ngStyle]="{
+            'background-color': data?.netScore === 6 ? 'green' : 'red',
+            color: 'white'
+          }"
+        >
+          {{ data?.netScore }}
+        </td>
+        <td [ngClass]="data?.safety === 0 ? 'bg-red' : 'bg-green'">
+          {{ data?.safety }}
+        </td>
+        <td [ngClass]="data?.sort === 0 ? 'bg-red' : 'bg-green'">
+          {{ data?.sort }}
+        </td>
+        <td [ngClass]="data?.setInOrder === 0 ? 'bg-red' : 'bg-green'">
+          {{ data?.setInOrder }}
+        </td>
+        <td [ngClass]="data?.shine === 0 ? 'bg-red' : 'bg-green'">
+          {{ data?.shine }}
+        </td>
+        <td [ngClass]="data?.standardize === 0 ? 'bg-red' : 'bg-green'">
+          {{ data?.standardize }}
+        </td>
+        <td [ngClass]="data?.sustain === 0 ? 'bg-red' : 'bg-green'">
+          {{ data?.sustain }}
+        </td>
+        <td>
+          <button
+            class="btn-sm p-2 m-1"
+            (click)="this.localStorage.setItem('AUAuditID', data?.id)"
+            [routerLink]="['/audit-pro/6s/view-audit']"
+          >
+            View
+          </button>
+        </td>
+        <td>
+          {{ data?.status == "completed" ? data?.status : "" }}
+          <button
+            *ngIf="data?.status == 'Upload Findings Pending'"
+            type="button"
+            class="btn-sm p-2 m-1"
+            (click)="this.localStorage.setItem('AUAuditID', data?.id)"
+            [routerLink]="['/audit-pro/6s/update-findings']"
+            [disabled]="data?.status != 'Upload Findings Pending'"
+          >
+            Upload Findings
+          </button>
+          <button
+            *ngIf="data?.status == 'Corrective Action Pending'"
+            type="button"
+            class="btn-sm p-2 m-1"
+            (click)="this.localStorage.setItem('AUAuditID', data?.id)"
+            [routerLink]="['/audit-pro/6s/update-corrective-actions']"
+          >
+            Need Corrective Action
+          </button>
+        </td>
+        <td>{{ data?.auditor }}</td>
+        <!-- <td>---</td> -->
+      </tr>
+
+      <!-- Total row -->
+      <tr>
+        <td
+          [colSpan]="this.datas?.department?.isLineWiseAudit ? 3 : 2"
+          class="text-center fw-bold"
+        >
+          TOTAL
+        </td>
+        <td colspan="11">{{ totalScore }}</td>
+      </tr>
+
+      <!-- Percentage row -->
+      <tr>
+        <td
+          [colSpan]="this.datas?.department?.isLineWiseAudit ? 3 : 2"
+          class="text-center fw-bold"
+        >
+          6S PERCENTAGE
+        </td>
+        <td colspan="11">{{ percentage | number : "1.0-2" }}%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<app-view-user-mapped></app-view-user-mapped>

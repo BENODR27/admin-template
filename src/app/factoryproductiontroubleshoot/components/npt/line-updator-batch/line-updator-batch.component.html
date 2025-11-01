@@ -1,0 +1,275 @@
+<div>
+  <form [formGroup]="form">
+    <div class="row">
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="factory">Factory</label>
+
+          <select
+            id="facility"
+            class="form-control"
+            formControlName="selectedFacilityCode"
+            (click)="onFacilityChange()"
+          >
+            <option value="" *ngIf="this.authService.hasPermission('fptadmin')">
+              All
+            </option>
+            <ng-container *ngFor="let facility of facilityCodes.sort()">
+              <option [value]="facility">
+                {{ facility }}
+              </option>
+            </ng-container>
+          </select>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-lg-2">
+        <div class="form-group">
+          <label for="workcenter">Workcenter</label>
+          <select
+            id="workcenter"
+            class="form-control"
+            formControlName="workcenter"
+          >
+            <option value="">All</option>
+
+            <option
+              [value]="workcenter"
+              *ngFor="let workcenter of selectedWorkcenters.sort()"
+            >
+              {{ workcenter }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="ieManagerId">IE Manager</label>
+          <select
+            id="ieManagerId"
+            class="form-control"
+            formControlName="ieManagerId"
+          >
+            <option value="">All</option>
+
+            <option [value]="data.empCode" *ngFor="let data of this.users">
+              {{ data.empName }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-4">
+        <div class="form-group">
+          <label for="ieExecutiveId">IE Executive</label>
+          <select
+            id="ieExecutiveId"
+            class="form-control"
+            formControlName="ieExecutiveId"
+          >
+            <option value="">All</option>
+
+            <option [value]="data.empCode" *ngFor="let data of this.users">
+              {{ data.empName }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between w-100">
+      <button class="btn-custom" (click)="fetchlineAllocatorsList()">
+        <span style="display: inline-flex; align-items: center">
+          Filter
+          <span class="material-icons" style="margin-left: 3px"
+            >filter_alt</span
+          >
+        </span>
+      </button>
+
+      <button
+        class="btn-reset btn btn-secondary"
+        type="button"
+        (click)="this.form.reset()"
+      >
+        <span style="display: inline-flex; align-items: center"></span>
+        <span
+          class="material-icons"
+          style="vertical-align: middle; margin-right: 3px"
+          >restore</span
+        >
+        Reset
+      </button>
+    </div>
+  </form>
+  <form
+    [formGroup]="lineAllocatorForm"
+    class="mt-3"
+    *ngIf="lineAllocatorsList.length > 0"
+  >
+    <div class="modal-body">
+      <div class="row" *ngIf="batchLines.length == 0">
+        <div class="col-12">
+          <div class="form-group">
+            <label for="ieManagerId">IE Manager ID</label>
+            <div class="input-group">
+              <input
+                id="ieManagerId"
+                class="form-control"
+                formControlName="ieManagerId"
+                [attr.list]="'managerIds'"
+                [readonly]="isViewMode"
+                (change)="onManagerIdChange()"
+                placeholder="IE Manager Employee Code"
+              />
+              <datalist id="managerIds">
+                <ng-container *ngFor="let data of this.users">
+                  <option
+                    *ngIf="data?.role == 'Manager'"
+                    [value]="data.empCode"
+                  >
+                    {{ data.empName }}
+                  </option></ng-container
+                >
+              </datalist>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-group">
+            <label for="ieManagerName">IE Manager Name</label>
+            <input
+              id="ieManagerName"
+              class="form-control"
+              formControlName="ieManagerName"
+              readonly
+              placeholder="IE Manager Name"
+            />
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-group">
+            <label for="ieExecutiveId">IE Executive ID</label>
+            <div class="input-group">
+              <input
+                id="ieExecutiveId"
+                class="form-control"
+                formControlName="ieExecutiveId"
+                [attr.list]="'executiveIds'"
+                [readonly]="isViewMode"
+                (change)="onExecutiveIdChange()"
+                placeholder="IE Executive Employee Code"
+              />
+              <datalist id="executiveIds">
+                <ng-container *ngFor="let data of this.users">
+                  <option
+                    *ngIf="data?.role != 'Manager'"
+                    [value]="data.empCode"
+                  >
+                    {{ data.empName }}
+                  </option></ng-container
+                >
+              </datalist>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-group">
+            <label for="ieExecutiveName">IE Executive Name</label>
+            <input
+              id="ieExecutiveName"
+              readonly
+              class="form-control"
+              formControlName="ieExecutiveName"
+              placeholder="IE Executive Name"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        @if(batchLines.length>0){
+        <div class="table-responsive">
+          <div class="table-scroll-container">
+            <table class="table table-bordered custom-table">
+              <thead>
+                <tr>
+                  <th>Factory</th>
+                  <th>Old Plant</th>
+                  <th>Line</th>
+                  <th>Old Department</th>
+                  <th>Current Line Type</th>
+                  <th>MP</th>
+                  <th>IE Manager ID</th>
+                  <th>IE Manager Name</th>
+                  <th>IE Executive ID</th>
+                  <th>IE Executive Name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of batchLines">
+                  <td>{{ row?.factory }}</td>
+                  <td>{{ row?.oldPlant }}</td>
+                  <td>{{ row?.line }}</td>
+                  <td>{{ row?.oldDepartment }}</td>
+                  <td>{{ row?.currentLineType }}</td>
+                  <td>{{ row?.mp }}</td>
+                  <td>{{ row?.ieManagerId }}</td>
+                  <td>{{ row?.ieManagerName }}</td>
+                  <td>{{ row?.ieExecutiveId }}</td>
+                  <td>{{ row?.ieExecutiveName }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        }
+      </div>
+    </div>
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="Upload()"
+    >
+      Update
+    </button>
+  </form>
+  @if(lineAllocatorsList.length>0){
+  <div class="table-responsive mt-2" *ngIf="dataFetched">
+    <div class="table-scroll-container">
+      <table
+        id="lineAllocatorssTable"
+        class="table table-bordered custom-table"
+      >
+        <thead>
+          <tr>
+            <th>Factory</th>
+            <th>Old Plant</th>
+            <th>Line</th>
+            <th>Old Department</th>
+            <th>Current Line Type</th>
+            <th>MP</th>
+            <th>IE Manager ID</th>
+            <th>IE Manager Name</th>
+            <th>IE Executive ID</th>
+            <th>IE Executive Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of lineAllocatorsList" class="print-container">
+            <td>{{ row?.factory }}</td>
+            <td>{{ row?.oldPlant }}</td>
+            <td>{{ row?.line }}</td>
+            <td>{{ row?.oldDepartment }}</td>
+            <td>{{ row?.currentLineType }}</td>
+            <td>{{ row?.mp }}</td>
+            <td>{{ row?.ieManagerId }}</td>
+            <td>{{ row?.ieManagerName }}</td>
+            <td>{{ row?.ieExecutiveId }}</td>
+            <td>{{ row?.ieExecutiveName }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  }
+</div>

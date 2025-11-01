@@ -1,0 +1,8 @@
+@media (max-width: 576px) {
+  .auth-form-light {
+    padding: 1rem;
+  }
+  img {
+    padding: 1rem !important;
+  }
+}

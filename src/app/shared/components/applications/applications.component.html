@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div
+      class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3"
+      *ngIf="authService.hasPermission('superadmin')"
+      (click)="onApplicationClick('superadmin')"
+      [@cardAnim]="getCardState('superadmin')"
+      (mouseenter)="setCardState('superadmin', 'hover')"
+      (mouseleave)="setCardState('superadmin', 'normal')"
+    >
+      <div class="card text-center shadow-sm p-3 app">
+        <div class="card-body">
+          <div class="icon">
+            <i class="bi appicons" class="bi-sign-railroad-fill"></i>
+          </div>
+          <h6 class="mt-2 AAPH">ROOT</h6>
+        </div>
+      </div>
+    </div>
+    <div
+      class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3"
+      *ngIf="authService.hasPermission('superadmin')"
+      (click)="onApplicationClick('superadminv2')"
+      [@cardAnim]="getCardState('superadmin')"
+      (mouseenter)="setCardState('superadmin', 'hover')"
+      (mouseleave)="setCardState('superadmin', 'normal')"
+    >
+      <div class="card text-center shadow-sm p-3 app">
+        <div class="card-body">
+          <div class="icon">
+            <i class="bi appicons" class="bi-sign-railroad-fill"></i>
+          </div>
+          <h6 class="mt-2 AAPH">ROOT V2</h6>
+        </div>
+      </div>
+    </div>
+    <ng-container *ngFor="let app of applications">
+      <div
+        class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3"
+        *ngIf="authService.hasPermission(app.permission)"
+        (click)="onApplicationClick(app.name)"
+        [@cardAnim]="getCardState(app.name)"
+        (mouseenter)="setCardState(app.name, 'hover')"
+        (mouseleave)="setCardState(app.name, 'normal')"
+      >
+        <div class="card text-center shadow-sm p-3 app">
+          <div class="card-body">
+            <div class="icon">
+              <i class="bi appicons" [ngClass]="app.icon"></i>
+            </div>
+            <h6 class="mt-2 AAPH">{{ app.name }}</h6>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

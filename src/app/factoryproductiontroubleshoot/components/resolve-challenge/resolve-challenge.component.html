@@ -1,0 +1,145 @@
+<form [formGroup]="form">
+  <div class="row">
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="ocNo">From Date</label>
+        <div class="input-group">
+          <input
+            type="date"
+            id="fromDate"
+            formControlName="fromDate"
+            class="form-control"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="ocNo">To Date</label>
+        <div class="input-group">
+          <input
+            type="date"
+            id="toDate"
+            formControlName="toDate"
+            class="form-control"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="factory">Factory</label>
+        <select
+          id="facility"
+          class="form-control"
+          formControlName="selectedFacilityCode"
+          (click)="onFacilityChange()"
+        >
+          <option value="" *ngIf="this.authService.hasPermission('fptadmin')">
+            All
+          </option>
+          <ng-container *ngFor="let facility of facilityCodes.sort()">
+            <option
+              [value]="facility"
+              *ngIf="this.authService.hasPermission(facility)"
+            >
+              {{ facility }}
+            </option>
+          </ng-container>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-3">
+      <div class="form-group">
+        <label for="workcenter">Workcenter</label>
+        <select
+          id="workcenter"
+          class="form-control"
+          formControlName="workcenter"
+        >
+          <option value="">All</option>
+
+          <option
+            [value]="workcenter"
+            *ngFor="let workcenter of selectedWorkcenters.sort()"
+          >
+            {{ workcenter }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-between w-100">
+    <button class="btn-custom" (click)="fetchchallengesList()">
+      <span style="display: inline-flex; align-items: center">
+        Filter
+        <span class="material-icons" style="margin-left: 3px">filter_alt</span>
+      </span>
+    </button>
+
+    <button
+      class="btn-reset btn btn-secondary"
+      type="button"
+      (click)="this.form.reset()"
+    >
+      <span style="display: inline-flex; align-items: center"></span>
+      <span
+        class="material-icons"
+        style="vertical-align: middle; margin-right: 3px"
+        >restore</span
+      >
+      Reset
+    </button>
+  </div>
+</form>
+@if(challengesList.length>0){
+<div class="table-responsive" *ngIf="dataFetched">
+  <div class="table-scroll-container">
+    <table id="challengesTable" class="table table-bordered custom-table">
+      <thead>
+        <tr>
+          <th>EmpId</th>
+
+          <th>EmpName</th>
+          <th>Facility</th>
+          <th>Work Center</th>
+          <th>Category</th>
+          <th>Root Cause</th>
+          <th>Remark</th>
+          <th>Type of challenge</th>
+          <th>Solution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of challengesList" class="print-container">
+          <td>{{ row?.empId }}</td>
+          <td>{{ row?.empName }}</td>
+          <td>{{ row.facility }}</td>
+          <td>{{ row.workCenter }}</td>
+          <td>{{ row.category }}</td>
+          <td>{{ row.rootCause }}</td>
+
+          <td>{{ row.problem }}</td>
+          <td>{{ row.type }}</td>
+          <td>
+            <div class="input-group flex-nowrap">
+              <textarea
+                class="form-control"
+                name="issueQty"
+                [(ngModel)]="inputResolveReason[row.id]"
+              ></textarea>
+              <button
+                class="btn btn-sm btn-primary"
+                type="button"
+                (click)="resolve(row.id, inputResolveReason[row.id])"
+              >
+                SAVE
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+}

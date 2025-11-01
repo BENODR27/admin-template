@@ -1,0 +1,80 @@
+  /* Card hover animation */
+  .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0;
+  }
+  .hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12);
+  }
+
+  /* Input styling */
+  .form-control[readonly] {
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
+    font-weight: 500;
+  }
+  .form-select {
+    border-radius: 0.5rem;
+  }
+
+  /* Buttons */
+  button.btn-primary {
+    color: #fff !important;
+    background-color: #212529 !important;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s ease;
+  }
+  button.btn-primary:hover {
+    background-color: #343a40 !important;
+  }
+
+
+
+  /* Big checkbox */
+  .big-check .form-check-input {
+    transform: scale(1.6);
+    margin-top: 0.2rem;
+    cursor: pointer;
+  }
+  .big-check .form-check-label {
+    cursor: pointer;
+  }
+
+  /* Green tick animation */
+  .form-check-input.tick-check {
+    transition: all 0.25s ease-in-out;
+  }
+  .form-check-input.tick-check:checked {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    transform: scale(1.9);
+  }
+
+  /* Image preview */
+  #imagePreviewFindings img,
+  #imagePreviewAction img {
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+    max-width: 100px;
+    max-height: 100px;
+  }
+  #imagePreviewFindings img:hover,
+  #imagePreviewAction img:hover {
+    transform: scale(1.05);
+  }
+.card{
+    background-color: #ababab !important;
+}
+  /* Breadcrumb */
+  .bclr {
+    color: #000000 !important;
+  }
+  .bclrcu {
+    color: #212529 !important;
+    text-decoration: none ;
+    font-weight: 600;
+  }
+  

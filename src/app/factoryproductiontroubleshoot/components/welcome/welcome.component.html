@@ -1,0 +1,115 @@
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+  <strong>NPT Version 1.0.0 Release Notes </strong>
+
+  <a (click)="showReleaseNotes()" class="alert-link clickable">click here </a>to
+  view.
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<div class="main-container">
+  <div class="blur-circle1"></div>
+  <div class="blur-circle2"></div>
+  <!-- Start Landing Page -->
+  <div class="landing-page">
+    <div class="content">
+      <div class="container">
+        <div class="info">
+          <h1>Welcome To NPT</h1>
+          <p class="text-dark clickable" (click)="showReleaseNotes()">
+            Version: 1.0.0
+          </p>
+          <p>
+            Your command center for managing Non Productive time ,And track
+            status and resolve issues
+          </p>
+
+          <button
+            class="explore"
+            [routerLink]="['/fpt/npt/ticket-status']"
+            routerLinkActive="router-link-active"
+          >
+            Explore
+          </button>
+        </div>
+        <div class="image">
+          <img class="main-image" src="/assets/npt.webp" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Landing Page -->
+
+  <!-- Start Application Version and Release Notes -->
+  <div class="version-notes">
+    <div class="container">
+      <p class="text-dark clickable" (click)="showReleaseNotes()">
+        Version: 1.0.0
+      </p>
+    </div>
+  </div>
+  <!-- Modal Popup -->
+  <div class="modal custom-modal" [class.show]="isModalVisible">
+    <div class="modal-content custom-modal-content">
+      <span class="close" (click)="closeModal()">&times;</span>
+      <h4 class="modal-title">
+        Release Notes <span class="version-badge">v1.0.0</span>
+      </h4>
+      <ul class="release-notes-list">
+        <li>
+          <strong>Role-based Access:</strong>
+          <span
+            >Three user roles introduced: <b>Admin</b>, <b>Manager</b>, and
+            <b>Executive</b>.</span
+          >
+        </li>
+        <li>
+          <strong>Admin:</strong>
+          <span
+            >Full access to all features.
+            <em>(Can Add, Edit, Delete Line Allocated)</em></span
+          >
+        </li>
+        <li>
+          <strong>Manager:</strong>
+          <span
+            >Can view, add, and resolve NPT entries; access to Facilities
+            allocated (Access to all executives entries under control).</span
+          >
+        </li>
+        <li>
+          <strong>Executive:</strong>
+          <span
+            >Can view, add, and resolve NPT entries; access to facility
+            allocated.</span
+          >
+        </li>
+        <li>
+          <strong>Line Allocator:</strong>
+          <span>NPT App now includes a line allocator feature.</span>
+        </li>
+        <li>
+          <strong>Add NPT:</strong>
+          <span>Ability to add new NPT entries.</span>
+        </li>
+        <li>
+          <strong>List NPT with Filters:</strong>
+          <span>View and filter NPT entries using various criteria.</span>
+        </li>
+        <li>
+          <strong>Resolution Page with Department Filter:</strong>
+          <span>Filter resolutions by department.</span>
+        </li>
+        <li>
+          <strong>Ticket Status with Facility Filter:</strong>
+          <span>Ticket status page now supports filtering by facility.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- End Application Version and Release Notes -->
+</div>

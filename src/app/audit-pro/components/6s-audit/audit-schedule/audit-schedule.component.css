@@ -1,0 +1,24 @@
+.bclr{
+    color: black !important;
+}
+.bclrcu{
+    text-decoration: none !important;
+}
+
+  .rec-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #000000;
+  color: white;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s;
+
+  &:hover {
+    background-color: #146e02;
+  }
+}

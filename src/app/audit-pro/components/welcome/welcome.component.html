@@ -1,0 +1,109 @@
+<div class="glass-bg">
+  <div class="container mt-5">
+    <!-- Hero Section -->
+    <div class="text-center mb-5 glass-card p-5 rounded">
+      <h1 class="mt-4 display-4">Welcome to Audit-Pro</h1>
+      <p class="lead text-muted">
+        Streamline your audits efficiently and effectively
+      </p>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="row">
+      <div class="col-sm-6 mt-3">
+        <div
+          class="card glass-card shadow-sm h-100 hover-shadow text-center p-3"
+        >
+          <div class="card-body">
+            <h5 class="card-title">6S Audit</h5>
+            <p class="card-text text-muted">
+              Perform and track 6S audits across your facilities.
+            </p>
+            <a
+              [routerLink]="['/audit-pro/6s/audit-schedule']"
+              class="btn btn-primary"
+              >Go</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 mt-3">
+        <div
+          class="card glass-card shadow-sm h-100 hover-shadow text-center p-3"
+        >
+          <div class="card-body">
+            <h5 class="card-title">Red Tag Audit</h5>
+            <p class="card-text text-muted">
+              Identify and manage items requiring attention in your workspace.
+            </p>
+            <a
+              [routerLink]="['/audit-pro/red-tag/audit-schedule']"
+              class="btn btn-primary"
+              >Go</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Animated Gradient Background */
+  .glass-bg {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #1a2a6c, #ec9a9a, #ebd7ac, #ba98dd);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 0;
+  }
+
+  @keyframes gradientBG {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Glass Effect Cards */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .hover-shadow:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+    transform: translateY(-5px);
+  }
+
+  /* Text adjustments for better visibility on glass */
+  .glass-card h1,
+  .glass-card h5,
+  .glass-card p {
+    /* color: #fff; */
+  }
+
+  .btn-primary {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .btn-primary:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    color: #000;
+  }
+</style>

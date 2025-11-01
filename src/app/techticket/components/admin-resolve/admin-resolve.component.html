@@ -1,0 +1,381 @@
+<div class="row">
+  <div class="col-md-12 col-lg-1" *ngIf="data.id">
+    <div class="form-group">
+      <label for="Ticket ID">Ticket ID</label>
+      <div class="input-group">
+        <span id="Ticket ID" class="form-control">{{ data.id }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-2" *ngIf="data.facility">
+    <div class="form-group">
+      <label for="factory">Factory</label>
+      <div class="input-group">
+        <span id="factory" class="form-control">{{ data.facility }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-2" *ngIf="data.issueDepartment">
+    <div class="form-group">
+      <label for="department">Issue Department</label>
+      <div class="input-group">
+        <span id="department" class="form-control">{{
+          data?.issueDepartment
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-2" *ngIf="data.ticketType">
+    <div class="form-group">
+      <label for="ticketType">Ticket Type</label>
+      <div class="input-group">
+        <span id="ticketType" class="form-control">{{ data.ticketType }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-2" *ngIf="data.process">
+    <div class="form-group">
+      <label for="process">Process</label>
+      <div class="input-group">
+        <span id="process" class="form-control">{{ data.process }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.issue">
+    <div class="form-group">
+      <label for="issue">Issue</label>
+      <div class="input-group">
+        <span id="issue" class="form-control">{{ data.issue }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.locationName">
+    <div class="form-group">
+      <label for="Location">Location</label>
+      <div class="input-group">
+        <span id="Location" class="form-control">{{
+          data.metadata?.locationName
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.appName">
+    <div class="form-group">
+      <label for="Application Name">Application Name</label>
+      <div class="input-group">
+        <span id="Application Name" class="form-control">{{
+          data.metadata?.appName
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.biName">
+    <div class="form-group">
+      <label for="BI Name">BI Name</label>
+      <div class="input-group">
+        <span id="BI Name" class="form-control">{{
+          data.metadata?.biName
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.brand">
+    <div class="form-group">
+      <label for="Brand">Brand</label>
+      <div class="input-group">
+        <span id="Brand" class="form-control">{{ data.metadata?.brand }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.style">
+    <div class="form-group">
+      <label for="Style">Style</label>
+      <div class="input-group">
+        <span id="Style" class="form-control">{{ data.metadata?.style }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.oc">
+    <div class="form-group">
+      <label for="OC">OC</label>
+      <div class="input-group">
+        <span id="OC" class="form-control">{{ data.metadata?.oc }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.po">
+    <div class="form-group">
+      <label for="PO">PO</label>
+      <div class="input-group">
+        <span id="PO" class="form-control">{{ data.metadata?.po }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.color">
+    <div class="form-group">
+      <label for="Color">Color</label>
+      <div class="input-group">
+        <span id="Color" class="form-control">{{ data.metadata?.color }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.hardwareId">
+    <div class="form-group">
+      <label for="Hardware ID">Hardware ID</label>
+      <div class="input-group">
+        <span id="Hardware ID" class="form-control">{{
+          data.metadata?.hardwareId
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.empId">
+    <div class="form-group">
+      <label for="Emp ID">Emp ID</label>
+      <div class="input-group">
+        <span id="Emp ID" class="form-control">{{ data.metadata?.empId }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.trendzUserName">
+    <div class="form-group">
+      <label for="Trendz UserName">Trendz UserName</label>
+      <div class="input-group">
+        <span id="Trendz UserName" class="form-control">{{
+          data.metadata?.trendzUserName
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.emailId">
+    <div class="form-group">
+      <label for="Email ID">Email ID</label>
+      <div class="input-group">
+        <span id="Email ID" class="form-control">{{
+          data.metadata?.emailId
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data.metadata?.trendzReport">
+    <div class="form-group">
+      <label for="Trendz Report">Trendz Report</label>
+      <div class="input-group">
+        <span id="Trendz Report" class="form-control">{{
+          data.metadata?.trendzReport
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-lg-3" *ngIf="data?.remark">
+    <div class="form-group">
+      <label for="Remarks">Remark</label>
+      <div class="input-group">
+        <span id="Remarks" class="form-control">{{ data?.remark }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr hr-blurry" />
+<form [formGroup]="form">
+  <div class="row">
+    <div
+      class="col-md-12 col-lg-3"
+      *ngIf="showReassign && data?.status != 'Resolved'"
+    >
+      <div class="form-group">
+        <label for="Root Cause">Root Cause</label>
+        <textarea
+          id="Root Cause"
+          class="form-control"
+          rows="4"
+          style="min-height: 10px"
+          formControlName="rootCause"
+          [readOnly]="!showReassign"
+        ></textarea>
+      </div>
+    </div>
+    <div
+      class="col-md-12 col-lg-2"
+      *ngIf="showReassign && data?.status != 'Resolved'"
+    >
+      <div class="form-group">
+        <label for="ticketStatus">Ticket Status</label>
+        <select id="ticketStatus" class="form-control" formControlName="status">
+          <option value="" hidden>Select Ticket Status</option>
+          <option value="New Ticket">New Ticket</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+          <option value="On Hold">On Hold</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-2" *ngIf="!showReassign">
+      <div class="form-group">
+        <label for="status">Ticket Status</label>
+        <div class="input-group">
+          <span id="status" class="form-control">{{ data.status }}</span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="col-md-6 col-lg-1"
+      *ngIf="
+        showReassign &&
+        this.escalationDeps.length > this.assignedHistory?.length
+      "
+    >
+      <div class="form-group">
+        <label for="toggleButton">Re-Assign</label>
+        <div class="input-group">
+          <label class="switch">
+            <input
+              type="checkbox"
+              id="toggleButton"
+              (change)="onToggleChange($event)"
+              formControlName="reassign"
+            />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div
+      class="col-md-8 col-lg-2"
+      *ngIf="
+        showReassign &&
+        this.escalationDeps.length > this.assignedHistory?.length
+      "
+    >
+      <div>
+        {{ reassignDep }}
+      </div>
+    </div>
+    <div
+      class="col-md-12 col-lg-3"
+      id="mediaPreviewContainer"
+      style="
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        overflow-y: auto;
+        max-height: 190px;
+      "
+    >
+      <div *ngIf="data?.images?.length" class="form-group">
+        <label>Images</label>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <img
+            *ngFor="let preview of data.images"
+            [src]="apiUrl + '/api/ss/uploads/tt/images/' + preview"
+            alt="Preview"
+            style="
+              max-width: 150px;
+              height: auto;
+              border: 1px solid #ddd;
+              padding: 5px;
+            "
+            (click)="
+              openImageModal(apiUrl + '/api/ss/uploads/tt/images/' + preview)
+            "
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-1">
+      <div *ngIf="data?.video">
+        <label>Video</label>
+
+        <video
+          [src]="apiUrl + '/api/ss/uploads/tt/videos/' + data?.video"
+          controls
+          style="
+            max-width: 300px;
+            height: auto;
+            border: 1px solid #ddd;
+            padding: 5px;
+          "
+        ></video>
+      </div>
+    </div>
+
+    <div
+      class="container form-group"
+      *ngIf="data?.metadata?.assignedHistory?.length > 0"
+    >
+      <label>Files</label>
+
+      <ul class="list-group mb-2">
+        <li class="list-group-item" *ngFor="let preview of data.files">
+          <a
+            target="_blank"
+            [href]="apiUrl + '/api/ss/uploads/tt/documents/' + preview"
+            >{{ preview }} -- <b>(click to view)</b></a
+          >
+        </li>
+      </ul>
+      <table class="table custom-table">
+        <thead>
+          <tr>
+            <th scope="col">Escalation</th>
+            <th scope="col">assigned By Name</th>
+            <th scope="col">assigned To DepartmentName</th>
+            <th scope="col">Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="
+              let item of data?.metadata?.assignedHistory;
+              let level = index
+            "
+          >
+            <td>
+              {{ level + 1 }}
+            </td>
+            <td>
+              {{ item.assignedByName }}
+            </td>
+            <td>
+              {{ item.assignedToDepartmentName }}
+            </td>
+            <td>
+              {{ item?.rootCause ?? "" }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</form>
+
+<div class="row">
+  <div class="align-items justify-content-between d-flex">
+    <button
+      type="submit"
+      class="btn btn-primary"
+      (click)="resolveOrReassign()"
+      *ngIf="data?.status != 'Resolved'"
+    >
+      <span
+        class="material-icons"
+        style="vertical-align: middle; margin-left: 4px"
+        >send</span
+      >
+      Submit
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="goBack()">
+      <span
+        class="material-icons"
+        style="vertical-align: middle; margin-right: 4px"
+        >arrow_back</span
+      >
+      Back
+    </button>
+  </div>
+</div>

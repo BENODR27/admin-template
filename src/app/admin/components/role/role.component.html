@@ -1,0 +1,136 @@
+<div class="row">
+  <div class="col-sm-12">
+    <h4>Role</h4>
+
+    <div class="home-tab">
+      <div
+        class="d-sm-flex align-items-center justify-content-between border-bottom"
+      >
+        <div>
+          <div class="btn-wrapper">
+            <button
+              type="button"
+              class="btn btn-primary text-white me-0"
+              data-bs-toggle="modal"
+              data-bs-target="#roleaddedit"
+            >
+              <i class="icon-plus"></i>Add
+            </button>
+            <div
+              class="modal fade"
+              id="roleaddedit"
+              tabindex="-1"
+              aria-labelledby="modalLabel"
+            >
+              <div class="modal-dialog modal-fullscreen">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel">Create Role</h5>
+                    <button
+                      type="button"
+                      class="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Close"
+                    ></button>
+                  </div>
+                  <div class="modal-body">
+                    <form [formGroup]="form" class="forms-sample">
+                      <div class="form-group">
+                        <label for="name">Name</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          formControlName="name"
+                          id="name"
+                          placeholder="Enter name"
+                        />
+                      </div>
+                      <div class="form-group p-5">
+                        <label for="permissionId">Permissions</label>
+                        <div
+                          class="form-check"
+                          *ngFor="let permission of permissions"
+                        >
+                          <input
+                            type="checkbox"
+                            class="form-check-input"
+                            [value]="permission.id"
+                            (change)="onPermissionChange($event)"
+                            [checked]="isSelected(permission.id)"
+                          />
+                          <label class="form-check-label">{{
+                            permission.name
+                          }}</label>
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        class="btn btn-primary me-2"
+                        data-bs-dismiss="modal"
+                        (click)="create()"
+                      >
+                        Submit
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content tab-content-basic">
+        <div
+          class="tab-pane fade show active"
+          id="overview"
+          role="tabpanel"
+          aria-labelledby="overview"
+        >
+          @if(datas.length>0){
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Name</th>
+                  <th>Enabled</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of datas">
+                  <td>{{ row.id }}</td>
+                  <td>{{ row.name }}</td>
+                  <td>
+                    <Button
+                      [ngClass]="
+                        'btn-sm p-3 ' + row.enabled
+                          ? ' btn-success'
+                          : ' btn-warning'
+                      "
+                      >{{ row.enabled }}</Button
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn-sm btn-warning"
+                      data-bs-toggle="modal"
+                      data-bs-target="#roleaddedit"
+                      (click)="onEdit(row.name)"
+                    >
+                      EDIT
+                    </button>
+                    <button class="btn-sm btn-danger">DELETE</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

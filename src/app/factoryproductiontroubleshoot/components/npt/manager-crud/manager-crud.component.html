@@ -1,0 +1,170 @@
+<div>
+  <div class="d-flex justify-content-between w-100 mb-2">
+    <button
+      class="btn btn-primary"
+      type="button"
+      data-bs-toggle="modal"
+      data-bs-target="#ManagerModal"
+      (click)="openAddModal()"
+    >
+      Add Manager
+    </button>
+  </div>
+
+  <div class="table-responsive" *ngIf="dataFetched && ManagersList.length > 0">
+    <table class="table table-bordered custom-table">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Manager Emp Code</th>
+          <th>Manager Name</th>
+          <!-- added -->
+          <th>Manager Email</th>
+          <th>Is Active</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of ManagersList">
+          <td>
+            <div class="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="btn btn-success btn-sm"
+                (click)="onView(row)"
+                data-bs-toggle="modal"
+                data-bs-target="#ManagerModal"
+              >
+                View
+              </button>
+              <button
+                type="button"
+                class="btn btn-warning btn-sm"
+                (click)="onEdit(row)"
+                data-bs-toggle="modal"
+                data-bs-target="#ManagerModal"
+              >
+                Edit
+              </button>
+              <!-- <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                (click)="onDelete(row)"
+              >
+                Delete
+              </button> -->
+            </div>
+          </td>
+          <td>{{ row.managerEmpCode }}</td>
+          <td>{{ row.managerName }}</td>
+          <!-- added -->
+          <td>{{ row.managerEmail }}</td>
+          <td>
+            <span
+              [ngClass]="{
+                'text-success': row.isActive,
+                'text-danger': !row.isActive
+              }"
+            >
+              {{ row.isActive ? "Active" : "Inactive" }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal for Add/Edit/View Manager -->
+  <div
+    class="modal fade"
+    id="ManagerModal"
+    tabindex="-1"
+    aria-labelledby="ManagerModalLabel"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="ManagerModalLabel">
+            {{
+              isEditMode
+                ? isViewMode
+                  ? "View Manager"
+                  : "Edit Manager"
+                : "Add Manager"
+            }}
+          </h1>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <form [formGroup]="ManagerForm">
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="managerEmpCode">Manager Emp Code</label>
+              <input
+                id="managerEmpCode"
+                class="form-control"
+                formControlName="managerEmpCode"
+                [readonly]="isViewMode"
+                placeholder="Manager Emp Code"
+              />
+            </div>
+            <div class="form-group">
+              <label for="managerName">Manager Name</label>
+              <input
+                id="managerName"
+                class="form-control"
+                formControlName="managerName"
+                [readonly]="isViewMode"
+                placeholder="Manager Name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="managerEmail">Manager Email</label>
+              <input
+                id="managerEmail"
+                class="form-control"
+                formControlName="managerEmail"
+                [readonly]="isViewMode"
+                placeholder="Manager Email"
+                type="email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="isActive">Is Active</label>
+              <select
+                id="isActive"
+                class="form-control"
+                formControlName="isActive"
+                [disabled]="isViewMode"
+              >
+                <option [ngValue]="true">Active</option>
+                <option [ngValue]="false">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </form>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            *ngIf="!isViewMode"
+            type="button"
+            class="btn btn-primary"
+            (click)="onSubmit()"
+            data-bs-dismiss="modal"
+          >
+            {{ isEditMode ? "Update" : "Add" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

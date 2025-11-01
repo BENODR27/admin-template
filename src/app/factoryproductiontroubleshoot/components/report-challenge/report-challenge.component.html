@@ -1,0 +1,142 @@
+<form [formGroup]="form">
+  <div class="row">
+    <div class="col-md-12 col-lg-6">
+      <div class="form-group">
+        <label for="factory">Factory</label>
+        <select
+          id="facility"
+          class="form-control"
+          formControlName="selectedFacilityCode"
+          (click)="onFacilityChange()"
+        >
+          <option value="" hidden>Select Factory</option>
+          <ng-container *ngFor="let facility of facilityCodes.sort()">
+            <option
+              [value]="facility"
+              *ngIf="this.authService.hasPermission(facility)"
+            >
+              {{ facility }}
+            </option>
+          </ng-container>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-lg-6">
+      <div class="form-group">
+        <label for="workcenter">Workcenter</label>
+        <input
+          list="workcentersList"
+          class="form-control"
+          id="workcenter"
+          formControlName="workcenter"
+          placeholder="Select or type a workcenter"
+        />
+        <datalist id="workcentersList">
+          <option value="All Workcenter">All Workcenter</option>
+          <option
+            *ngFor="let workcenter of selectedWorkcenters.sort()"
+            [value]="workcenter"
+          >
+            {{ workcenter }}
+          </option>
+        </datalist>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 col-lg-6">
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select
+          class="form-select"
+          formControlName="selectedCategory"
+          (change)="updateRootCauseOptions()"
+        >
+          <option value="Cutting">Cutting</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Technical">Technical</option>
+          <option value="People">People</option>
+          <option value="Planning">Planning</option>
+          <option value="IE">IE</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-6">
+      <div class="form-group">
+        <label for="challenges">Type of challenge</label>
+        <select
+          class="form-select"
+          aria-label="Default select example"
+          formControlName="challenge"
+        >
+          <option selected value="" hidden>Select Type of challenge</option>
+          <option value="Sewing Stock">Sewing Stock</option>
+          <option value="Check Stock">Check Stock</option>
+          <option value="Iron Stock">Iron Stock</option>
+          <option value="Tagout Stock">Tagout Stock</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 col-lg-6">
+      <div class="form-group">
+        <label for="rootcause">Root Cause</label>
+        <select
+          *ngIf="this.form.get('selectedCategory')?.value !== 'Others'"
+          placeholder="select Root Cause"
+          class="form-select"
+          formControlName="selectedRootCause"
+        >
+          <option selected value="" hidden>Select Root Cause</option>
+          <option
+            *ngFor="let rootCause of rootCauseOptions"
+            [value]="rootCause"
+          >
+            {{ rootCause }}
+          </option>
+        </select>
+
+        <!-- Display Textbox if category is 'Others' -->
+        <input
+          *ngIf="this.form.get('selectedCategory')?.value === 'Others'"
+          type="text"
+          class="form-control"
+          placeholder="Enter Root Cause"
+          formControlName="selectedRootCause"
+        />
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-6">
+      <div class="form-group">
+        <label for="remarks">Remarks</label>
+        <input
+          type="text"
+          id="remarks"
+          class="form-control"
+          formControlName="remarks"
+        />
+      </div>
+      <div class="row">
+        <div class="d-flex justify-content-between">
+          <button
+            type="submit"
+            class="btn btn-success w-50 m-3"
+            (click)="reportAndNavigate()"
+          >
+            Save
+          </button>
+          <button
+            type="submit"
+            class="btn btn-success w-50 m-3"
+            (click)="report()"
+          >
+            Save & Add New
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,156 @@
+<div class="p-3">
+  <div class="d-flex justify-content-end">
+    <button
+      type="button"
+      [routerLink]="localStorage.getItem('lastpage')"
+      class="btn btn-warning"
+    >
+      Back
+    </button>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Name:</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.name }}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Team :</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.team?.name }}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Topic :</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.topic?.name }}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Task Type :</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.taskType?.name }}
+        </p>
+      </div>
+      <div class="col-md-12">
+        <label class="form-label fw-bold">Description:</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.description }}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Assigned User :</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.empCode }}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Start Time:</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.startTime | date : "short" }}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">End Time:</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.endTime ? (task.endTime | date : "short") : "N/A" }}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Attachment:</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.attachment || "N/A" }}
+        </p>
+      </div>
+      <div class="col-md-12" *ngIf="task?.remark">
+        <label class="form-label fw-bold">Remark:</label>
+        <p class="form-control-plaintext border rounded bg-light p-2">
+          {{ task.remark || "N/A" }}
+        </p>
+      </div>
+    </div>
+    <div class="col-12 p-3" *ngIf="task.taskDetails.length > 0">
+      <h5 class="fw-bold">Details:</h5>
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Updated By</th>
+            <th>Created At</th>
+            <th>Reason</th>
+            <th>Attachment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let detail of task.taskDetails">
+            <td>{{ detail.status }}</td>
+            <td>{{ detail.updatedBy }}</td>
+            <td>{{ detail.createdAt | date : "short" }}</td>
+            <td>{{ detail.reason || "N/A" }}</td>
+            <td>{{ detail.attachment || "N/A" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="col-12 mb-3">
+        <hr />
+      </div>
+      <div class="col-12 mb-3">
+        <div class="alert alert-info text-center" role="alert">
+          <strong>Section:</strong> Please provide the necessary updates below.
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="status" class="form-label fw-bold">Status:</label>
+        <select
+          id="status"
+          formControlName="status"
+          class="form-control border-primary"
+          (change)="onStatusChange()"
+        >
+          <option value="not-started" hidden>Not Started</option>
+          <option value="in-progress">In Progress</option>
+          @if (this.task.status != 'not-started') {
+          <option value="on-hold">On Hold</option>
+          <option value="on-pause">On Pause</option>
+          <option value="completed" *ngIf="this.task.status != 'not-started'">
+            Completed
+          </option>
+          }
+
+          <option value="cancelled">Cancelled</option>
+          <!-- <option value="rejected">Rejected</option>
+      <option value="rescheduled">Rescheduled</option>
+      <option value="deferred">Deferred</option>
+      <option value="waiting-for-approval">Waiting for Approval</option>
+      <option value="waiting-for-feedback">Waiting for Feedback</option>
+      <option value="waiting-for-resources">Waiting for Resources</option> -->
+        </select>
+      </div>
+      <div class="col-md-12 mb-3" *ngIf="showReason">
+        <label for="reason" class="form-label fw-bold">Reason / Message:</label>
+        <textarea
+          id="reason"
+          formControlName="reason"
+          class="form-control border-primary"
+          placeholder="Provide a reason for the update..."
+          maxlength="1000"
+          rows="6"
+        ></textarea>
+        <small
+          [class.text-muted]="form.get('reason')?.value?.length < 1000"
+          [class.text-danger]="form.get('reason')?.value?.length == 1000"
+        >
+          {{ form.get("reason")?.value?.length || 0 }}/1000 characters
+        </small>
+      </div>
+
+      <div class="col-12" *ngIf="this.form.get('reason')?.value">
+        <button type="submit" class="btn btn-success w-100">Update</button>
+      </div>
+    </div>
+  </form>
+</div>

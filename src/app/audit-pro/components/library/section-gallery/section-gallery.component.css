@@ -1,0 +1,37 @@
+.gallery-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.media-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.media-wrapper img,
+.media-wrapper video {
+  border-radius: 10px 10px 0 0;
+}
+
+.badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+}
+
+.card-body {
+  padding: 0.75rem 1rem;
+}
+
+.card-footer button {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 576px) {
+  .card-body h6 {
+    font-size: 0.9rem;
+  }
+}

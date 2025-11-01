@@ -1,0 +1,245 @@
+<div>
+  <div class="d-flex justify-content-between">
+    <button
+      class="btn-sm p-2 m-1"
+      data-bs-toggle="modal"
+      data-bs-target="#createTeamModal"
+      (click)="isEditMode = false; form.reset()"
+    >
+      Add Group
+    </button>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a
+            [routerLink]="[
+              this.localStorage.getItem('secNow') == '6s'
+                ? '/audit-pro/6s/audit-schedule'
+                : '/audit-pro/red-tag/audit-schedule'
+            ]"
+            class="bclr"
+            >{{
+              this.localStorage.getItem("secNow") == "6s"
+                ? "Audit Schedule"
+                : "Red Tag Audit Schedule"
+            }}</a
+          >
+        </li>
+        <li class="breadcrumb-item">
+          <a class="bclr bclrcu">Question Group </a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <!-- Modal for creating/editing task type -->
+  <div
+    class="modal fade"
+    id="createTeamModal"
+    tabindex="-1"
+    aria-labelledby="createTeamModalLabel"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="createTeamModalLabel">
+            {{ isEditMode ? "Edit Group " : "Add Group " }}
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="form">
+            <div class="mb-3">
+              <label for="title" class="form-label"
+                >Title: (You can assign same group to multiple facilities if you
+                need)</label
+              >
+              <input
+                id="title"
+                formControlName="title"
+                placeholder="DEPARTMENT-LOCATION / FACILTY-DEPARTMENT-LOCATION"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="description" class="form-label"
+                >Description / Observation:</label
+              >
+              <textarea
+                id="description"
+                formControlName="description"
+                class="form-control"
+              ></textarea>
+            </div>
+            <div class="mb-3">
+              <div class="">
+                <label>Select Images (1 MB size limit)</label>
+                <input
+                  class="btn btn-secondary"
+                  type="file"
+                  class="form-control"
+                  (change)="onImagesSelect($event)"
+                  accept="image/*"
+                  multiple
+                />
+                <br /><br />
+
+                <!-- Image Previews Before Upload -->
+                <div *ngIf="imagePreviews.length">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                    <img
+                      *ngFor="let preview of imagePreviews"
+                      [src]="preview"
+                      alt="Preview"
+                      style="
+                        max-width: 150px;
+                        height: auto;
+                        border: 1px solid #ddd;
+                        padding: 5px;
+                      "
+                    />
+                  </div>
+                </div>
+
+                <br />
+                <!-- <button (click)="uploadImages()">Upload Images</button> -->
+
+                <!-- Uploaded Images Preview -->
+                <div *ngIf="uploadedImageUrls.length">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                    <img
+                      *ngFor="let url of uploadedImageUrls"
+                      [src]="url"
+                      alt="Uploaded Image"
+                      style="
+                        max-width: 150px;
+                        height: auto;
+                        border: 1px solid #ddd;
+                        padding: 5px;
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            class="btn btn-success"
+            (click)="callAPI()"
+            data-bs-dismiss="modal"
+            *ngIf="form.valid"
+          >
+            {{ isEditMode ? "Update" : "Submit" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table to display task types -->
+  <table class="table table-bordered mt-3 custom-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Group Title</th>
+        <th>Description / Observation</th>
+        <th>Images</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of datas; let i = index">
+        <td>{{ data?.id }}</td>
+        <td>{{ data?.title }}</td>
+        <td>{{ data?.description }}</td>
+
+        <!-- Carousel -->
+        <td>
+          <div
+            *ngIf="data?.images && data?.images.length > 0"
+            id="carousel-{{ i }}"
+            class="carousel slide"
+            data-bs-ride="carousel"
+            style="max-width: 200px; border-radius: 10px; overflow: hidden"
+          >
+            <div class="carousel-inner">
+              <div
+                *ngFor="let image of data?.images; let j = index"
+                class="carousel-item"
+                [class.active]="j === 0"
+              >
+                <img
+                  [src]="
+                    apiUrl + '/api/ss/uploads/au/question-group/images/' + image
+                  "
+                  class="d-block w-100"
+                  style="object-fit: cover; height: 120px"
+                  alt="image {{ j + 1 }}"
+                />
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <button
+              class="carousel-control-prev"
+              type="button"
+              [attr.data-bs-target]="'#carousel-' + i"
+              data-bs-slide="prev"
+            >
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              [attr.data-bs-target]="'#carousel-' + i"
+              data-bs-slide="next"
+            >
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </td>
+
+        <!-- Action Buttons -->
+        <td>
+          <div class="d-flex justify-content-start">
+            <button
+              type="button"
+              class="btn btn-sm btn-primary p-2 m-1"
+              (click)="localStorage.setItem('AUQuestionGroupID', data?.id)"
+              [routerLink]="['/audit-pro/admin/question']"
+            >
+              Questions
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary p-2 m-1"
+              data-bs-toggle="modal"
+              (click)="onEdit(data)"
+              data-bs-target="#createTeamModal"
+            >
+              Edit
+            </button>
+            <!-- <button class="btn-sm p-2 m-1" (click)="onDelete(data)">
+              Delete / Disable
+            </button> -->
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

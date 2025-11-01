@@ -1,0 +1,115 @@
+<div>
+  <!-- Breadcrumb -->
+  <div class="d-flex justify-content-end mb-2">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/red-tag/audit-schedule']" class="bclr">
+            Red Tag Audit Schedule
+          </a>
+        </li>
+        <li class="breadcrumb-item">
+          <a [routerLink]="['/audit-pro/red-tag/audit']" class="bclr">Red Tag Audits</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a class="bclr bclrcu">Summary report</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Header Info -->
+  <div class="row animate__animated animate__fadeInUp animate__faster g-3">
+    <div class="col-12">
+      <div class="shadow-sm border-0 rounded-4 hover-card">
+        <div class="card-body">
+          <form class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Schedule Title</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="datas?.title"
+                readonly
+              />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Facility</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="datas?.facility?.name"
+                readonly
+              />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Department</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="datas?.department?.name"
+                readonly
+              />
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table class="table table-bordered mt-3 custom-table">
+    <thead>
+      <tr>
+        <th>Location</th>
+        <th class="text-center" *ngFor="let line of uniqueLines">{{ line }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let group of groupedData">
+        <td class="fw-semibold">{{ group.location }}</td>
+        <td *ngFor="let line of uniqueLines" class="text-center">
+          {{ group.lines[line] || "-" }}
+        </td>
+      </tr>
+
+      <!-- Line Totals -->
+      <tr>
+        <td class="fw-bold">Line Total</td>
+        <td *ngFor="let line of uniqueLines" class="fw-bold text-center">
+          {{ lineTotals[line] || 0 }}
+        </td>
+      </tr>
+
+      <!-- Line Percentages -->
+      <tr>
+        <td class="fw-bold">LineWise Red Tag Percentage</td>
+        <td *ngFor="let line of uniqueLines" class="fw-bold text-center">
+          {{ linePercentages[line] | number : "1.0-2" }}%
+        </td>
+      </tr>
+
+      <!-- Overall Total -->
+      <tr>
+        <td class="fw-bold">TOTAL</td>
+        <td [attr.colspan]="uniqueLines.length" class="text-center">
+          {{ totalScore }}
+        </td>
+      </tr>
+
+      <!-- Overall Percentage -->
+      <tr>
+        <td class="text-center fw-bold">RED TAG PERCENTAGE</td>
+        <td [attr.colspan]="uniqueLines.length" class="text-center">
+          {{ percentage | number : "1.0-2" }}%
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<app-chart-pie-demo
+  [customLabel]="'Red Tag Percentage'"
+  [pieChartParams]="chartParams"
+  [chartType]="'bar'"
+  class="w-100"
+></app-chart-pie-demo>

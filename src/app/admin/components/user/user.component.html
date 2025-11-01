@@ -1,0 +1,138 @@
+<div class="row flex-grow">
+  <div class="col-12 grid-margin stretch-card">
+    <div class="card card-rounded">
+      <div class="card-body">
+        <div class="d-sm-flex justify-content-between align-items-start">
+          <!-- <div>
+            <h4 class="card-title card-title-dash">USERS</h4>
+          </div> -->
+          <div>
+            <button
+              class="btn btn-primary text-white mb-0 me-0"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#useraddedit"
+            >
+              ADD
+            </button>
+            <div
+              class="modal fade"
+              id="useraddedit"
+              tabindex="-1"
+              aria-labelledby="modalLabel"
+            >
+              <div class="modal-dialog modal-fullscreen">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel">Create</h5>
+                    <button
+                      type="button"
+                      class="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Close"
+                    ></button>
+                  </div>
+                  <div class="modal-body">
+                    <form [formGroup]="form" class="forms-sample">
+                      <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          formControlName="username"
+                          id="username"
+                          placeholder="Enter Username"
+                        />
+                      </div>
+
+                      <div class="form-group">
+                        <label for="role">Role</label>
+                        <select
+                          class="form-control"
+                          formControlName="role"
+                          id="role"
+                        >
+                          <ng-container *ngFor="let row of roles">
+                            <option value="{{ row.id }}">{{ row.name }}</option>
+                          </ng-container>
+                        </select>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                          type="password"
+                          class="form-control"
+                          formControlName="password"
+                          id="password"
+                          placeholder="Password"
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputConfirmPassword1"
+                          >Confirm Password</label
+                        >
+                        <input
+                          type="password"
+                          class="form-control"
+                          id="exampleInputConfirmPassword1"
+                          placeholder="Password"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        class="btn btn-primary me-2"
+                        data-bs-dismiss="modal"
+                        (click)="create()"
+                      >
+                        Submit
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive mt-1">
+          <table class="table select-table">
+            <thead>
+              <tr>
+                <th>UserName</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of datas">
+                <td>
+                  <div class="d-flex">
+                    <h6>{{ row.username }}</h6>
+                  </div>
+                </td>
+                <td>
+                  <div class="badge badge-opacity-warning">
+                    {{ row.enabled }}
+                  </div>
+                </td>
+                <td>
+                  <button
+                    class="btn-sm btn-secondary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#useraddedit"
+                    (click)="
+                      onEdit(row.username, row.password, row?.roles[0]?.id)
+                    "
+                  >
+                    Edit
+                  </button>
+                  <button class="btn-sm btn-danger">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

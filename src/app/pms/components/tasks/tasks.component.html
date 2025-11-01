@@ -1,0 +1,281 @@
+<div class="container-fluid">
+  <form [formGroup]="filterform">
+    <div class="row">
+      <div class="col-md-6 col-lg-3">
+        <div class="form-group">
+          <label for="fromDate">From Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="fromDate"
+              formControlName="fromDate"
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="form-group">
+          <label for="toDate">To Date</label>
+          <div class="input-group">
+            <input
+              type="date"
+              id="toDate"
+              formControlName="toDate"
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-2">
+        <div class="form-group">
+          <label for="topic">Topic</label>
+          <select class="form-select" id="topic" formControlName="topic">
+            <option value="">All</option>
+
+            <option *ngFor="let topic of topics" [value]="topic.id">
+              {{ topic.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-2">
+        <div class="form-group">
+          <label for="tasktype">Task Type</label>
+          <select class="form-select" id="tasktype" formControlName="tasktype">
+            <option value="">All</option>
+
+            <option *ngFor="let tasktype of tasktypes" [value]="tasktype.id">
+              {{ tasktype.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-2">
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select class="form-select" id="status" formControlName="status">
+            <option value="">All</option>
+
+            <option value="not-started">Not Started</option>
+            <option value="in-progress">In Progress</option>
+            <option value="on-hold">On Hold</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="d-flex justify-content-end w-100">
+    <button class="btn-sm m-2 p-1" [routerLink]="['/pms/tasks/add']">
+      <span style="display: inline-flex; align-items: center">
+        Add
+        <span class="material-icons" style="margin-left: 3px">add</span>
+      </span>
+    </button>
+    <button class="btn-sm m-2 p-1" (click)="fetchTasks()">
+      <span style="display: inline-flex; align-items: center">
+        Filter
+        <span class="material-icons" style="margin-left: 3px">filter_alt</span>
+      </span>
+    </button>
+    <button
+      class="btn-sm m-2 p-1"
+      type="button"
+      (click)="exportTable()"
+      *ngIf="this.tasks.length != 0"
+    >
+      <span style="display: inline-flex; align-items: center">
+        Download
+        <span class="material-icons" style="margin-left: 3px">download</span>
+      </span>
+    </button>
+    <!-- <button
+      class="btn-sm m-2 p-1"
+      type="button"
+      (click)="this.filterform.reset()"
+    >
+      <span style="display: inline-flex; align-items: center">
+        Reset
+        <span class="material-icons" style="margin-left: 3px">restore</span>
+      </span>
+    </button> -->
+  </div>
+  <div
+    class="table-responsive"
+    style="max-height: 100vh; overflow: auto"
+    
+  >
+    <table
+      class="table table-bordered table-striped custom-table mt-3"
+      id="tasks"
+    >
+      <!-- Table to display tasks -->
+      <thead>
+        <tr>
+          <th>Action</th>
+
+          <th>Name</th>
+          <!-- <th>Team ID</th> -->
+          <th>Topic</th>
+          <th>Task Type</th>
+          <th>Description</th>
+          <!-- <th>empCode</th> -->
+          <th>Start Time</th>
+          <th>End Time</th>
+          <!-- <th>Reason</th> -->
+          <!-- <th>Attachment</th> -->
+          <!-- <th>Remark</th> -->
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>
+            <div class="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                [routerLink]="['/pms/task/view', task.id]"
+                class="btn btn-success btn-sm"
+              >
+                View
+              </button>
+              <button
+                type="button"
+                class="btn btn-warning btn-sm"
+                (click)="onEdit(task)"
+                data-bs-toggle="modal"
+                data-bs-target="#taskModal"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                (click)="onDelete(task?.id)"
+                *ngIf="task?.status == 'not-started'"
+              >
+                Delete
+              </button>
+            </div>
+          </td>
+          <td>{{ task.name }}</td>
+          <!-- <td>{{ task.teamId }}</td> -->
+          <td>{{ task.topic?.name }}</td>
+          <td>{{ task.taskType?.name }}</td>
+          <td>{{ task.description }}</td>
+          <!-- <td>{{ task.empCode }}</td> -->
+          <td>{{ task.startTime | date : "dd/MM/yyyy hh:mm:ss" }}</td>
+          <td>{{ task.endTime | date : "dd/MM/yyyy hh:mm:ss" }}</td>
+          <!-- <td>{{ task.reason }}</td> -->
+          <!-- <td>{{ task.attachment }}</td> -->
+          <!-- <td>{{ task.remark }}</td> -->
+          <td>{{ task.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div
+    class="modal fade"
+    id="taskModal"
+    tabindex="-1"
+    aria-labelledby="taskModalLabel"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="taskModalLabel">
+            {{ isEditMode ? "Edit Task" : "Create Task" }}
+          </h1>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <form [formGroup]="form">
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                formControlName="name"
+                class="form-control"
+                placeholder="Enter task name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="description">Description</label>
+              <textarea
+                id="description"
+                formControlName="description"
+                class="form-control"
+                placeholder="Enter description"
+              ></textarea>
+            </div>
+            <div
+              class="form-group"
+              *ngIf="form.get('status')?.value == 'not-started'"
+            >
+              <label for="topicId" class="form-label">Topic:</label>
+              <select
+                class="form-select"
+                id="topicId"
+                formControlName="topicId"
+              >
+                <option value="">Select Topic</option>
+                <option *ngFor="let topic of topics" [value]="topic.id">
+                  {{ topic.name }}
+                </option>
+              </select>
+            </div>
+            <div
+              class="form-group"
+              *ngIf="form.get('status')?.value === 'not-started'"
+            >
+              <label for="taskTypeId" class="form-label">Task Type:</label>
+              <select
+                class="form-select"
+                id="taskTypeId"
+                formControlName="taskTypeId"
+              >
+                <option value="">Select Task Type</option>
+                <option
+                  *ngFor="let tasktype of tasktypes"
+                  [value]="tasktype.id"
+                >
+                  {{ tasktype.name }}
+                </option>
+              </select>
+            </div>
+            <!-- ...existing fields for topicId and taskTypeId... -->
+          </div>
+        </form>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="onSubmit()"
+            data-bs-dismiss="modal"
+          >
+            Update
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

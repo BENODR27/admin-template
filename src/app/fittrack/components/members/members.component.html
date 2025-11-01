@@ -1,0 +1,48 @@
+<div class="mb-2">
+  <form>
+    <div class="row">
+      <div class="col-6">
+        <label for="">Payment Status</label>
+        <select class="form-select">
+          <option value="paid">Paid</option>
+          <option value="unpaid">Unpaid</option>
+        </select>
+      </div>
+      <div class="col-6">
+        <label for=""> Member Status</label>
+        <select class="form-select">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+    </div>
+  </form>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">employeeCode</th>
+      <th scope="col">employeeName</th>
+      <th scope="col">emailId</th>
+      <th scope="col">phoneNumber</th>
+        <th scope="col">status</th>
+      <th scope="col">paymentStatus</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let member of data">
+      <th scope="row">1</th>
+      <td>{{member?.employeeCode}}</td>
+           <td>{{member?.employeeName}}</td>
+      <td>{{member?.emailId}}</td>
+      <td>{{member?.phoneNumber}}</td>
+      <td>{{member?.status}}</td>
+      <td>{{member?.paymentStatus}}</td>
+
+
+    </tr>
+  </tbody>
+</table>

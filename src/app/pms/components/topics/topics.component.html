@@ -1,0 +1,193 @@
+<!-- Button trigger modal -->
+<button
+  type="button"
+  class="btn btn-primary"
+  data-bs-toggle="modal"
+  data-bs-target="#exampleModal"
+  (click)="isEditMode = false; form.reset()"
+>
+  Create Topic / Project / Category
+</button>
+
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="exampleModal"
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">
+          {{
+            isEditMode
+              ? "Edit Topic / Project / Category"
+              : "Create Topic / Project / Category"
+          }}
+        </h1>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <form [formGroup]="form">
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  formControlName="name"
+                  class="form-control"
+                  placeholder="Enter topic name"
+                />
+              </div>
+            </div>
+
+            <div class="col-md-6" *ngIf="!isEditMode">
+              <div class="form-group">
+                <label for="startTime">Start Time</label>
+                <input
+                  type="datetime-local"
+                  id="startTime"
+                  formControlName="startTime"
+                  class="form-control"
+                />
+              </div>
+            </div>
+            <div class="col-md-6" *ngIf="!isEditMode">
+              <div class="form-group">
+                <label for="estimatedEndTime">Estimated End Time</label>
+                <input
+                  type="datetime-local"
+                  id="estimatedEndTime"
+                  formControlName="estimatedEndTime"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                  id="description"
+                  formControlName="description"
+                  class="form-control"
+                  placeholder="Enter description"
+                ></textarea>
+              </div>
+            </div>
+            <div class="col-md-6" *ngIf="isEditMode">
+              <div class="form-group">
+                <label for="status">Status</label>
+                <select
+                  id="status"
+                  formControlName="status"
+                  class="form-control border-primary"
+                >
+                  <!-- <option value="not-started">Not Started</option> -->
+                  <option value="in-progress">In Progress</option>
+                  <option value="on-hold">On Hold</option>
+                  <!-- <option value="on-pause">On Pause</option> -->
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Close
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="onSubmit()"
+          data-bs-dismiss="modal"
+          *ngIf="form.valid"
+        >
+          {{ isEditMode ? "Update" : "Submit" }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="table-responsive mt-4">
+  <table class="table table-bordered custom-table">
+    <thead>
+      <tr>
+        <!-- <th>ID</th> -->
+        <th>Name</th>
+        <th>Tasks</th>
+        <th>Description</th>
+        <th>Start Time</th>
+        <th>Estimated End Time</th>
+        <th>Final End Time</th>
+        <!-- <th>Total Time Taken (Under Development)</th> -->
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let topic of topics">
+        <!-- <td>{{ topic.id }}</td> -->
+        <td>{{ topic.name }}</td>
+        <td>
+          <a
+            class="btn btn-primary"
+            [routerLink]="['/pms/topic/tasks']"
+            [queryParams]="{ topicId: topic.id }"
+            >View</a
+          >
+        </td>
+        <td>{{ topic.description }}</td>
+        <td>{{ topic.startTime | date : "short" }}</td>
+        <td>{{ topic.estimatedEndTime | date : "short" }}</td>
+        <td
+          [ngClass]="{
+            'bg-warning text-dark':
+              topic.finalEndTime &&
+              topic.estimatedEndTime &&
+              topic.finalEndTime > topic.estimatedEndTime,
+            'bg-success text-white':
+              topic.finalEndTime &&
+              topic.estimatedEndTime &&
+              topic.finalEndTime <= topic.estimatedEndTime
+          }"
+        >
+          {{ topic.finalEndTime | date : "short" }}
+        </td>
+        <!-- <td></td> -->
+        <td
+          [ngClass]="{
+            'bg-success text-dark': topic.status === 'completed',
+            'bg-danger text-white': topic.status === 'cancelled',
+            'bg-secondary text-white': topic.status === 'in-progress'
+          }"
+        >
+          {{ topic.status }}
+        </td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-warning"
+            (click)="onEdit(topic)"
+            data-bs-toggle="modal"
+            data-bs-target="#exampleModal"
+          >
+            Edit
+          </button>
+          <!-- <button type="button" class="btn btn-danger">Delete</button> -->
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

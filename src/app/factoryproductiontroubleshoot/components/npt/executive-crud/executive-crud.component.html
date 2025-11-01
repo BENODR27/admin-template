@@ -1,0 +1,167 @@
+<div>
+  <div class="d-flex justify-content-between w-100 mb-2">
+    <button
+      class="btn btn-primary"
+      type="button"
+      data-bs-toggle="modal"
+      data-bs-target="#executiveModal"
+      (click)="openAddModal()"
+    >
+      Add Executive
+    </button>
+  </div>
+
+  <div
+    class="table-responsive"
+    *ngIf="dataFetched && executivesList.length > 0"
+  >
+    <table class="table table-bordered custom-table">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Manager Emp Code</th>
+          <th>Executive Emp Code</th>
+          <th>Executive Name</th>
+          <th>Executive Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of executivesList">
+          <td>
+            <div class="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="btn btn-success btn-sm"
+                (click)="onView(row)"
+                data-bs-toggle="modal"
+                data-bs-target="#executiveModal"
+              >
+                View
+              </button>
+              <button
+                type="button"
+                class="btn btn-warning btn-sm"
+                (click)="onEdit(row)"
+                data-bs-toggle="modal"
+                data-bs-target="#executiveModal"
+              >
+                Edit
+              </button>
+              <!-- <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                (click)="onDelete(row)"
+              >
+                Delete
+              </button> -->
+            </div>
+          </td>
+          <td>{{ row.managerEmpCode }}</td>
+          <td>{{ row.executiveEmpCode }}</td>
+          <td>{{ row.executiveName }}</td>
+          <td>{{ row.executiveEmail }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal for Add/Edit/View Executive -->
+  <div
+    class="modal fade"
+    id="executiveModal"
+    tabindex="-1"
+    aria-labelledby="executiveModalLabel"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="executiveModalLabel">
+            {{
+              isEditMode
+                ? isViewMode
+                  ? "View Executive"
+                  : "Edit Executive"
+                : "Add Executive"
+            }}
+          </h1>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <form [formGroup]="executiveForm">
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="managerEmpCode">Manager Emp Code</label>
+              <select
+                id="managerEmpCode"
+                class="form-control"
+                formControlName="managerEmpCode"
+                [disabled]="isViewMode"
+              >
+                <option value="" hidden>Select Manager</option>
+                <option
+                  *ngFor="let manager of ManagersList"
+                  [value]="manager.managerEmpCode"
+                >
+                  {{ manager.managerEmpCode }}
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="executiveEmpCode">Executive Emp Code</label>
+              <input
+                id="executiveEmpCode"
+                class="form-control"
+                formControlName="executiveEmpCode"
+                [readonly]="isViewMode"
+                placeholder="Executive Emp Code"
+              />
+            </div>
+            <div class="form-group">
+              <label for="executiveName">Executive Name</label>
+              <input
+                id="executiveName"
+                class="form-control"
+                formControlName="executiveName"
+                [readonly]="isViewMode"
+                placeholder="Executive Name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="executiveEmail">Executive Email</label>
+              <input
+                id="executiveEmail"
+                class="form-control"
+                formControlName="executiveEmail"
+                [readonly]="isViewMode"
+                placeholder="Executive Email"
+                type="email"
+              />
+            </div>
+          </div>
+        </form>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            *ngIf="!isViewMode"
+            type="button"
+            class="btn btn-primary"
+            (click)="onSubmit()"
+            data-bs-dismiss="modal"
+          >
+            {{ isEditMode ? "Update" : "Add" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

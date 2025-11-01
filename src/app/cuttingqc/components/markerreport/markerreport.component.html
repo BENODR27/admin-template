@@ -1,0 +1,170 @@
+<form [formGroup]="form">
+  <div class="row">
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="fromDate">From Date</label>
+        <div class="input-group">
+          <input
+            type="date"
+            id="fromDate"
+            formControlName="fromDate"
+            class="form-control"
+            (change)="fetchvwOrderStyles()"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="toDate">To Date</label>
+        <div class="input-group">
+          <input
+            type="date"
+            id="toDate"
+            formControlName="toDate"
+            class="form-control"
+            (change)="fetchvwOrderStyles()"
+          />
+        </div>
+      </div>
+    </div>
+    <!-- <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="facility">Facility</label>
+        <select id="tickettype" class="form-control" formControlName="facility">
+          <option value="">All</option>
+        </select>
+      </div>
+    </div> -->
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="tableno">Table Number</label>
+        <select
+          class="form-select"
+          id="tableno"
+          formControlName="tableno"
+          (change)="filterStyles()"
+        >
+          <option value="">All</option>
+
+          <option *ngFor="let tableno of tables" [value]="tableno">
+            {{ tableno }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="poDropdown" class="form-label">Style:</label>
+
+        <select
+          id="styleDropdown"
+          class="form-select"
+          formControlName="style"
+          (change)="filtercutNumber()"
+        >
+          <option value="" hidden>Select Style</option>
+          <option *ngFor="let item of styles" [value]="item">
+            {{ item }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="poDropdown" class="form-label">Cut Number:</label>
+
+        <select
+          id="styleDropdown"
+          class="form-select"
+          formControlName="markerCutNumber"
+          (change)="filterPO()"
+        >
+          <option value="" hidden>Select Marker CutNumber</option>
+          <option *ngFor="let item of markerCutNumbers" [value]="item">
+            {{ item }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-12 col-lg-2">
+      <div class="form-group">
+        <label for="poDropdown" class="form-label">PO:</label>
+        <select id="poDropdown" class="form-control" formControlName="po">
+          <option value="" hidden>Select PO</option>
+          <option *ngFor="let item of pos" [value]="item">{{ item }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</form>
+<!-- Button Row -->
+<div class="row">
+  <div class="col-md-12">
+    <div class="d-flex justify-content-between">
+      <button
+        class="btn btn-primary"
+        type="filter"
+        (click)="fetchCollections()"
+      >
+        <span
+          class="material-icons"
+          style="vertical-align: middle; margin-left: 4px"
+          >search</span
+        >
+        Search
+      </button>
+      <button
+        class="btn btn-primary"
+        (click)="
+          form.reset({
+            fromDate: form.value.fromDate,
+            toDate: form.value.toDate
+          })
+        "
+        type="button"
+      >
+        Reset
+      </button>
+    </div>
+  </div>
+</div>
+<div class="table-responsive">
+  <div class="table-scroll-container">
+    <table id="challengesTable" class="table table-bordered custom-table">
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Date</th>
+          <th>Facility</th>
+          <th>Table Number</th>
+          <th>Style</th>
+          <th>Color</th>
+          <th>PO</th>
+          <th>Fabric Group</th>
+          <th>Marker Cut Number</th>
+          <th>Parameter</th>
+          <th>Status</th>
+          <th>CAPA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let report of datas">
+          <td>{{ report?.Employee_ID }}</td>
+          <td>{{ report?.Date }}</td>
+          <td>{{ report?.Facility }}</td>
+          <td>{{ report?.Table_Number }}</td>
+          <td>{{ report?.Style }}</td>
+          <td>{{ report?.Color }}</td>
+          <td>{{ report?.PO }}</td>
+          <td>{{ report?.Fabric_Group }}</td>
+          <td>{{ report?.Marker_CutNumber }}</td>
+          <td>{{ report?.Parameter }}</td>
+          <td>{{ report?.Status }}</td>
+          <td>{{ report?.CAPA }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

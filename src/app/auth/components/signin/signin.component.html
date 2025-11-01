@@ -1,0 +1,78 @@
+<div
+  class="container-fluid min-vh-100 d-flex align-items-center justify-content-center"
+>
+  <div class="row w-100">
+    <!-- Left Side: Image -->
+    <div
+      class="col-lg-6 col-md-6 col-12 d-flex align-items-center justify-content-center p-0"
+    >
+      <img
+        src="/assets/cflogo.png"
+        alt="Tech Background"
+        class="img-fluid w-100 h-100 object-fit-cover p-4"
+        style="max-height: 100vh; object-fit: contain"
+      />
+    </div>
+
+    <!-- Right Side: Form -->
+    <div
+      class="col-lg-6 col-md-6 col-12 d-flex align-items-center justify-content-center p-4"
+    >
+      <div class="auth-form-light w-100" style="max-width: 480px">
+        <h1 class="text-center mb-4">STYX</h1>
+
+        <form (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <input
+              [(ngModel)]="username"
+              name="username"
+              type="text"
+              class="form-control form-control-lg"
+              placeholder="EMPLOYEE CODE"
+            />
+          </div>
+
+          <div class="mb-3">
+            <input
+              [(ngModel)]="password"
+              name="password"
+              type="password"
+              class="form-control form-control-lg"
+              placeholder="SECURITY CODE"
+            />
+          </div>
+
+          <div class="mb-3">
+            <select
+              name="options"
+              class="form-control form-control-lg"
+              [(ngModel)]="facility"
+            >
+              <option value="" hidden>Select Facility</option>
+              <option value="Digital Transformation" selected>
+                Digital Transformation
+              </option>
+              <!-- <option
+                *ngFor="let facility of getFacilities()"
+                [value]="facility"
+              >
+                {{ facility }}
+              </option> -->
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 loginbtn">
+            SIGN IN
+          </button>
+          <div class="d-flex justify-content-end">
+            <a class="text-dark" [routerLink]="['/auth/login']"> V1 Login </a>
+          </div>
+
+          <h6 class="text-center mt-3" *ngIf="empName">
+            Welcome {{ empName }}
+          </h6>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

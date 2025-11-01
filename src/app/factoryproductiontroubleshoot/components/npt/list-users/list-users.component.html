@@ -1,0 +1,114 @@
+<div class="d-sm-flex justify-content-between align-items-start">
+  <!-- <div>
+            <h4 class="card-title card-title-dash">USERS</h4>
+          </div> -->
+  <div>
+    <button
+      class="btn btn-primary text-white mb-0 me-0"
+      type="button"
+      data-bs-toggle="modal"
+      data-bs-target="#useraddedit"
+    >
+      ADD
+    </button>
+    <div
+      class="modal fade"
+      id="useraddedit"
+      tabindex="-1"
+      aria-labelledby="modalLabel"
+    >
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalLabel">Create</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form [formGroup]="form" class="forms-sample">
+              <div class="form-group">
+                <label for="empCode">Employee Code</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="empCode"
+                  id="empCode"
+                  placeholder="Enter Employee Code"
+                />
+              </div>
+              <div class="form-group">
+                <label for="empName">Employee Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="empName"
+                  id="empName"
+                  placeholder="Enter Empployee Name"
+                />
+              </div>
+              <div class="form-group">
+                <label for="role">Role</label>
+                <select class="form-control" formControlName="role" id="role">
+                  <option value="manager">Manager</option>
+                  <option value="manager">Executive</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary me-2"
+                data-bs-dismiss="modal"
+                (click)="create()"
+              >
+                Submit
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="table-responsive mt-1">
+  <table class="table select-table">
+    <thead>
+      <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Role</th>
+
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of datas">
+        <td>
+          {{ row?.empCode }}
+        </td>
+        <td>
+          {{ row?.empName }}
+        </td>
+        <td>
+          {{ row?.role }}
+        </td>
+        <td>
+          <!-- <button
+            class="btn-sm btn-secondary"
+            data-bs-toggle="modal"
+            data-bs-target="#useraddedit"
+            (click)="onEdit(row)"
+          >
+            Edit
+          </button> -->
+          <button class="btn-sm btn-danger" (click)="onDelete(row)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

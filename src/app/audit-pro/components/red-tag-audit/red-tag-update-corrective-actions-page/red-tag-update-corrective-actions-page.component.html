@@ -1,0 +1,46 @@
+<form class="row g-3" [formGroup]="form">
+  <div class="card">
+    <div>
+      <label>Corrective Action Images (1 MB size limit)</label>
+      <input
+        class="btn btn-secondary"
+        type="file"
+        class="form-control"
+        (change)="onImagesSelect($event)"
+        accept="image/*"
+        multiple
+      />
+    </div>
+    <div class="mt-2">
+      <label>messages</label>
+
+      <textarea
+        type="text"
+        class="form-control"
+        formControlName="message"
+      ></textarea>
+    </div>
+    <!-- Image Previews Before Upload -->
+    <div class="mt-2" *ngIf="imagePreviews.length">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <img
+          *ngFor="let preview of imagePreviews"
+          [src]="preview"
+          alt="Preview"
+          style="
+            max-width: 150px;
+            height: auto;
+            border: 1px solid #ddd;
+            padding: 5px;
+          "
+        />
+      </div>
+    </div>
+
+    <br />
+
+    <button class="btn btn-primary" (click)="callAPI()">Update & Close</button>
+  </div>
+</form>
+
+<app-red-tag-view-audit-page></app-red-tag-view-audit-page>
